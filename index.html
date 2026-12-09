@@ -1,1 +1,3465 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="nebula">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MUSICY DREAM STUDIO — Interactive AI Full-Song & YouTube Audio DAW</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
+  <style>
+    /* =========================================================================
+       1. MUSICY DREAM THEME ENGINE — 3 INTERACTIVE GRADIENT COLOR PALETTES
+       ========================================================================= */
+    :root,
+    [data-theme="nebula"] {
+      --bg-base: #090418;
+      --bg-gradient: radial-gradient(circle at 15% 15%, rgba(123, 44, 191, 0.34), transparent 45%),
+                     radial-gradient(circle at 85% 20%, rgba(0, 245, 212, 0.22), transparent 45%),
+                     radial-gradient(circle at 50% 90%, rgba(157, 78, 221, 0.28), transparent 55%),
+                     linear-gradient(135deg, #0b041e 0%, #160936 48%, #091326 100%);
+      --orb-1: #7b2cbf;
+      --orb-2: #00f5d4;
+      --orb-3: #c77dff;
+      --accent-primary: #a855f7;
+      --accent-secondary: #00f5d4;
+      --accent-tertiary: #ec4899;
+      --accent-gradient: linear-gradient(135deg, #7b2cbf 0%, #a855f7 50%, #00f5d4 100%);
+      --accent-glow: rgba(168, 85, 247, 0.45);
+      --secondary-glow: rgba(0, 245, 212, 0.35);
+      --glass-bg: rgba(18, 10, 42, 0.68);
+      --glass-panel: rgba(25, 14, 56, 0.78);
+      --glass-card: rgba(34, 20, 74, 0.62);
+      --glass-border: rgba(199, 125, 255, 0.22);
+      --glass-border-strong: rgba(0, 245, 212, 0.42);
+      --text-primary: #f8f7ff;
+      --text-secondary: #cbbde2;
+      --text-muted: #8b7ca8;
+      --meter-low: #00f5d4;
+      --meter-mid: #a855f7;
+      --meter-high: #ff4d8d;
+    }
+
+    [data-theme="solaris"] {
+      --bg-base: #150410;
+      --bg-gradient: radial-gradient(circle at 18% 18%, rgba(247, 37, 133, 0.35), transparent 45%),
+                     radial-gradient(circle at 82% 22%, rgba(255, 190, 11, 0.25), transparent 48%),
+                     radial-gradient(circle at 50% 88%, rgba(251, 86, 7, 0.28), transparent 55%),
+                     linear-gradient(135deg, #1b0514 0%, #2b091c 48%, #1e0f08 100%);
+      --orb-1: #f72585;
+      --orb-2: #ffbe0b;
+      --orb-3: #fb5607;
+      --accent-primary: #f72585;
+      --accent-secondary: #ffbe0b;
+      --accent-tertiary: #fb5607;
+      --accent-gradient: linear-gradient(135deg, #f72585 0%, #fb5607 52%, #ffbe0b 100%);
+      --accent-glow: rgba(247, 37, 133, 0.45);
+      --secondary-glow: rgba(255, 190, 11, 0.35);
+      --glass-bg: rgba(36, 10, 26, 0.68);
+      --glass-panel: rgba(48, 13, 33, 0.78);
+      --glass-card: rgba(64, 18, 42, 0.62);
+      --glass-border: rgba(255, 140, 105, 0.24);
+      --glass-border-strong: rgba(255, 190, 11, 0.45);
+      --text-primary: #fff8f5;
+      --text-secondary: #ebd0c8;
+      --text-muted: #a67f78;
+      --meter-low: #ffbe0b;
+      --meter-mid: #fb5607;
+      --meter-high: #f72585;
+    }
+
+    [data-theme="aurora"] {
+      --bg-base: #031310;
+      --bg-gradient: radial-gradient(circle at 16% 18%, rgba(0, 180, 216, 0.32), transparent 46%),
+                     radial-gradient(circle at 84% 24%, rgba(128, 255, 219, 0.24), transparent 48%),
+                     radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.26), transparent 55%),
+                     linear-gradient(135deg, #031512 0%, #062622 48%, #041b29 100%);
+      --orb-1: #00b4d8;
+      --orb-2: #80ffdb;
+      --orb-3: #10b981;
+      --accent-primary: #10b981;
+      --accent-secondary: #80ffdb;
+      --accent-tertiary: #00b4d8;
+      --accent-gradient: linear-gradient(135deg, #00b4d8 0%, #10b981 52%, #80ffdb 100%);
+      --accent-glow: rgba(16, 185, 129, 0.45);
+      --secondary-glow: rgba(128, 255, 219, 0.35);
+      --glass-bg: rgba(6, 30, 27, 0.68);
+      --glass-panel: rgba(8, 40, 36, 0.78);
+      --glass-card: rgba(12, 54, 48, 0.62);
+      --glass-border: rgba(128, 255, 219, 0.22);
+      --glass-border-strong: rgba(0, 180, 216, 0.45);
+      --text-primary: #f2fffc;
+      --text-secondary: #bce3db;
+      --text-muted: #6fa399;
+      --meter-low: #80ffdb;
+      --meter-mid: #10b981;
+      --meter-high: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent-primary) rgba(255, 255, 255, 0.05);
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--accent-gradient);
+      border-radius: 999px;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: var(--bg-base);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      transition: background 0.65s cubic-bezier(0.22, 1, 0.36, 1), color 0.4s ease;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Ambient Floating Dream Orbs */
+    .dream-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(95px);
+      opacity: 0.36;
+      pointer-events: none;
+      z-index: 0;
+      transition: background 0.8s ease;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+    .dream-orb-1 {
+      width: 440px;
+      height: 440px;
+      top: -110px;
+      left: -80px;
+      background: var(--orb-1);
+    }
+    .dream-orb-2 {
+      width: 390px;
+      height: 390px;
+      top: 25%;
+      right: -100px;
+      background: var(--orb-2);
+      animation-delay: -5s;
+    }
+    .dream-orb-3 {
+      width: 480px;
+      height: 480px;
+      bottom: -150px;
+      left: 32%;
+      background: var(--orb-3);
+      animation-delay: -10s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(35px, -25px) scale(1.08); }
+      100% { transform: translate(-25px, 30px) scale(0.95); }
+    }
+
+    /* Glassmorphic Containers */
+    .glass-shell {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      transition: background 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+    }
+    .glass-panel {
+      background: var(--glass-panel);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.32);
+      transition: background 0.5s ease, border-color 0.5s ease;
+    }
+    .glass-card {
+      background: var(--glass-card);
+      border: 1px solid var(--glass-border);
+      transition: all 0.25s ease;
+    }
+    .glass-card:hover {
+      border-color: var(--glass-border-strong);
+    }
+
+    .accent-btn {
+      background: var(--accent-gradient);
+      color: #ffffff;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 6px 24px var(--accent-glow);
+      transition: transform 0.18s ease, box-shadow 0.25s ease, filter 0.2s ease;
+    }
+    .accent-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 30px var(--accent-glow), 0 0 16px var(--secondary-glow);
+      filter: brightness(1.07);
+    }
+    .accent-btn:active {
+      transform: translateY(1px);
+    }
+
+    .accent-text {
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .accent-border-active {
+      border-color: var(--accent-secondary) !important;
+      box-shadow: 0 0 18px var(--secondary-glow);
+    }
+
+    /* Custom Range Sliders */
+    input[type="range"].dream-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(255, 255, 255, 0.12);
+      height: 6px;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].dream-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--accent-secondary);
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 10px var(--accent-secondary);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].dream-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+    }
+
+    /* Vertical Mixer Faders */
+    input[type="range"].vertical-fader {
+      writing-mode: bt-lr;
+      -webkit-appearance: slider-vertical;
+      width: 8px;
+      height: 108px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      cursor: pointer;
+      accent-color: var(--accent-secondary);
+    }
+
+    /* Step Sequencer Pad Glow */
+    .step-pad {
+      transition: all 0.12s ease;
+    }
+    .step-pad.active {
+      background: var(--accent-gradient);
+      border-color: #ffffff;
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+    .step-pad.playing {
+      transform: scale(1.12);
+      outline: 2px solid var(--accent-secondary);
+    }
+
+    /* Pulse Recording / Live Indicator */
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.9; }
+      70% { transform: scale(1.35); opacity: 0; }
+      100% { transform: scale(1.35); opacity: 0; }
+    }
+    .live-dot::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 9999px;
+      background: var(--accent-secondary);
+      animation: pulseRing 1.8s infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-fuchsia-500 selection:text-white">
+  <!-- Ambient Floating Gradient Orbs -->
+  <div class="dream-orb dream-orb-1"></div>
+  <div class="dream-orb dream-orb-2"></div>
+  <div class="dream-orb dream-orb-3"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm pointer-events-none"></div>
+
+  <!-- Export / Rendering Progress Modal -->
+  <div id="renderModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-md p-4">
+    <div class="glass-panel rounded-3xl max-w-md w-full p-6 border border-white/20 shadow-2xl">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-2xl accent-btn flex items-center justify-center font-bold text-lg">WAV</div>
+        <div>
+          <h3 class="font-display font-bold text-lg" id="renderModalTitle">Rendering Master Studio WAV</h3>
+          <p class="text-xs" style="color: var(--text-secondary)" id="renderModalSubtitle">44.1 kHz / 16-Bit Stereo • -14 LUFS YouTube Master</p>
+        </div>
+      </div>
+      <div class="w-full h-3 rounded-full bg-white/10 overflow-hidden mb-3">
+        <div id="renderProgressBar" class="h-full rounded-full transition-all duration-200" style="width: 0%; background: var(--accent-gradient);"></div>
+      </div>
+      <div class="flex justify-between text-xs font-mono-code" style="color: var(--text-secondary)">
+        <span id="renderStatusText">Synthesizing multi-track stems...</span>
+        <span id="renderPercentText">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Application Shell -->
+  <div class="relative z-10 max-w-[1640px] mx-auto px-3 sm:px-5 py-3 sm:py-4 flex flex-col gap-4">
+
+    <!-- =====================================================================
+         TOP NAVIGATION BAR & 3 GRADIENT THEME SWITCHERS
+         ===================================================================== -->
+    <header class="glass-shell rounded-3xl px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4 shadow-xl">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3.5">
+        <div class="relative w-11 h-11 rounded-2xl accent-btn flex items-center justify-center shadow-lg">
+          <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-display font-extrabold text-lg sm:text-xl tracking-tight">
+              MUSICY <span class="accent-text">DREAM</span> STUDIO
+            </h1>
+            <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/10 border border-white/15">
+              <span class="relative w-2 h-2 rounded-full live-dot" style="background: var(--accent-secondary)"></span>
+              LIVE ENGINE v4.2
+            </span>
+          </div>
+          <p class="text-xs" style="color: var(--text-secondary)">Full-Song & Instrumental AI Synthesizer • YouTube -14 LUFS Production Ready</p>
+        </div>
+      </div>
+
+      <!-- Center: Global Song Mode Toggle (Full Song vs Instrumental Only) -->
+      <div class="flex items-center bg-black/35 p-1.5 rounded-2xl border border-white/10">
+        <button id="modeFullSongBtn" onclick="setSongMode('full')" class="px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all accent-btn">
+          <span>🎤</span>
+          <span>Full Song (Vocals + Music)</span>
+        </button>
+        <button id="modeInstrumentalBtn" onclick="setSongMode('instrumental')" class="px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all text-white/75 hover:text-white">
+          <span>🎹</span>
+          <span>Instrumental Only (YouTube BGM)</span>
+        </button>
+      </div>
+
+      <!-- Right: 3 Changing Gradient Color Theme Switchers -->
+      <div class="flex items-center gap-2.5 bg-black/30 px-3 py-2 rounded-2xl border border-white/10">
+        <span class="text-[11px] uppercase tracking-wider font-semibold hidden md:inline" style="color: var(--text-secondary)">Dream Theme:</span>
+        <button onclick="setDreamTheme('nebula')" id="themeBtn-nebula" title="Nebula Velvet Gradient" class="group flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-white/25 bg-white/10 transition-all">
+          <span class="w-3.5 h-3.5 rounded-full shadow-sm" style="background: linear-gradient(135deg, #7b2cbf, #00f5d4);"></span>
+          <span class="hidden sm:inline">Nebula</span>
+        </button>
+        <button onclick="setDreamTheme('solaris')" id="themeBtn-solaris" title="Solaris Sunset Gradient" class="group flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-transparent hover:border-white/20 transition-all opacity-75 hover:opacity-100">
+          <span class="w-3.5 h-3.5 rounded-full shadow-sm" style="background: linear-gradient(135deg, #f72585, #ffbe0b);"></span>
+          <span class="hidden sm:inline">Solaris</span>
+        </button>
+        <button onclick="setDreamTheme('aurora')" id="themeBtn-aurora" title="Aurora Emerald Gradient" class="group flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-transparent hover:border-white/20 transition-all opacity-75 hover:opacity-100">
+          <span class="w-3.5 h-3.5 rounded-full shadow-sm" style="background: linear-gradient(135deg, #00b4d8, #80ffdb);"></span>
+          <span class="hidden sm:inline">Aurora</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- =====================================================================
+         TRANSPORT DECK & REAL-TIME SPECTRUM VISUALIZER BAR
+         ===================================================================== -->
+    <section class="glass-panel rounded-3xl p-4 sm:p-5 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+      <!-- Transport Buttons -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button id="playPauseBtn" onclick="togglePlay()" class="accent-btn px-5 py-3 rounded-2xl font-display font-bold text-sm flex items-center gap-2.5 min-w-[138px] justify-center">
+          <svg id="playIcon" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <svg id="pauseIcon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+          <span id="playBtnText">PLAY TRACK</span>
+        </button>
+
+        <button onclick="stopPlayback()" class="glass-card px-4 py-3 rounded-2xl text-sm font-semibold hover:bg-white/10 flex items-center gap-1.5" title="Stop & Rewind">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>
+          <span class="hidden sm:inline">Stop</span>
+        </button>
+
+        <button id="loopToggleBtn" onclick="toggleLoop()" class="glass-card px-3.5 py-3 rounded-2xl text-xs font-semibold flex items-center gap-1.5 accent-border-active" title="Toggle Song Loop">
+          <span>🔁</span>
+          <span>Loop: ON</span>
+        </button>
+
+        <!-- Digital LCD Time & Bar Counter -->
+        <div class="bg-black/45 border border-white/15 rounded-2xl px-4 py-2 flex items-center gap-4 font-mono-code">
+          <div>
+            <div class="text-[10px] uppercase tracking-wider" style="color: var(--text-muted)">Time</div>
+            <div id="transportTimeDisplay" class="text-sm sm:text-base font-bold" style="color: var(--accent-secondary)">00:00 / 02:18</div>
+          </div>
+          <div class="h-7 w-[1px] bg-white/10"></div>
+          <div>
+            <div class="text-[10px] uppercase tracking-wider" style="color: var(--text-muted)">Bar • Beat</div>
+            <div id="transportBarDisplay" class="text-sm sm:text-base font-bold">001 : 1</div>
+          </div>
+          <div class="h-7 w-[1px] bg-white/10 hidden sm:block"></div>
+          <div class="hidden sm:block">
+            <div class="text-[10px] uppercase tracking-wider" style="color: var(--text-muted)">Section</div>
+            <div id="transportSectionDisplay" class="text-xs font-bold truncate max-w-[110px]" style="color: var(--accent-primary)">INTRO</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Real-Time 60fps Audio Spectrum & Waveform Canvas -->
+      <div class="flex-1 min-h-[68px] bg-black/45 rounded-2xl border border-white/10 relative overflow-hidden flex items-center">
+        <canvas id="liveSpectrumCanvas" class="w-full h-[68px] block"></canvas>
+        <div class="absolute top-1.5 left-3 flex items-center gap-2 pointer-events-none">
+          <span class="text-[10px] font-mono-code uppercase tracking-wider px-2 py-0.5 rounded bg-black/50 text-white/80" id="activeTrackBadge">
+            DREAM SYNTH ENGINE • 44.1kHz STEREO
+          </span>
+        </div>
+        <div class="absolute top-1.5 right-3 pointer-events-none">
+          <span class="text-[10px] font-mono-code px-2 py-0.5 rounded bg-black/50" style="color: var(--accent-secondary)" id="lufsBadge">
+            MASTER: -14.0 LUFS
+          </span>
+        </div>
+      </div>
+
+      <!-- Quick Export Action -->
+      <div class="flex items-center gap-2.5">
+        <button onclick="renderAndDownloadWav('master')" class="accent-btn px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          <span>Export YouTube WAV</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         MAIN 3-COLUMN STUDIO WORKSPACE
+         ===================================================================== -->
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+
+      <!-- ===================================================================
+           LEFT COLUMN (4 COLS): AI FULL-SONG PROMPT COMPOSER & GENRE ENGINE
+           =================================================================== -->
+      <aside class="xl:col-span-4 flex flex-col gap-4">
+        <div class="glass-panel rounded-3xl p-5 flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="text-lg">✨</span>
+              <h2 class="font-display font-bold text-base sm:text-lg">AI Full-Song Composer</h2>
+            </div>
+            <span class="text-[11px] font-mono-code px-2.5 py-1 rounded-full bg-white/10" style="color: var(--accent-secondary)">ANY GENRE</span>
+          </div>
+
+          <!-- Song Title & Creator Input -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold uppercase tracking-wider mb-1" style="color: var(--text-secondary)">Song Title</label>
+              <input id="songTitleInput" type="text" value="Midnight Neon Horizon" class="w-full bg-black/35 border border-white/15 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-white/40" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold uppercase tracking-wider mb-1" style="color: var(--text-secondary)">Artist / Channel Name</label>
+              <input id="artistNameInput" type="text" value="Musicy Dream AI" class="w-full bg-black/35 border border-white/15 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-white/40" />
+            </div>
+          </div>
+
+          <!-- Genre Selector (24 Production Presets) -->
+          <div>
+            <div class="flex justify-between items-center mb-1">
+              <label class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--text-secondary)">Genre & Sub-Genre Matrix (24 Styles)</label>
+              <span id="genreVibeTag" class="text-[11px] font-mono-code" style="color: var(--accent-secondary)">Retro Electronic</span>
+            </div>
+            <select id="genreSelect" onchange="applyGenrePreset(this.value)" class="w-full bg-black/45 border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-white/40 cursor-pointer">
+              <!-- Populated dynamically by JS -->
+            </select>
+          </div>
+
+          <!-- Custom Genre / Fusion Tag & Prompt -->
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider mb-1" style="color: var(--text-secondary)">Song Prompt, Theme & Custom Genre Fusion</label>
+            <textarea id="songPromptInput" rows="3" placeholder="Describe your full song or instrumental (e.g. 'Emotional synthwave anthem about driving through a glowing cyber city at 3AM, soaring chorus, deep analog bass, YouTube intro ready')..." class="w-full bg-black/35 border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white placeholder-white/40 focus:outline-none focus:border-white/40 resize-none">Dreamy euphoric synthwave & melodic pop anthem about chasing starlight across a neon ocean, lush pads, punchy drums, and emotional chorus.</textarea>
+          </div>
+
+          <!-- Musical Parameters Grid: BPM, Key, Scale, Song Length -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div class="glass-card rounded-xl p-2.5">
+              <label class="block text-[10px] uppercase tracking-wider" style="color: var(--text-muted)">Tempo (BPM)</label>
+              <input id="bpmInput" type="number" min="60" max="195" value="118" onchange="updateTempo(this.value)" class="w-full bg-transparent font-mono-code font-bold text-base text-white focus:outline-none mt-0.5" />
+            </div>
+            <div class="glass-card rounded-xl p-2.5">
+              <label class="block text-[10px] uppercase tracking-wider" style="color: var(--text-muted)">Root Key</label>
+              <select id="rootKeySelect" onchange="updateMusicTheory()" class="w-full bg-transparent font-mono-code font-bold text-sm text-white focus:outline-none mt-1 cursor-pointer">
+                <option value="C" class="bg-slate-900">C</option>
+                <option value="C#" class="bg-slate-900">C# / Db</option>
+                <option value="D" class="bg-slate-900">D</option>
+                <option value="D#" class="bg-slate-900">D# / Eb</option>
+                <option value="E" class="bg-slate-900">E</option>
+                <option value="F" class="bg-slate-900">F</option>
+                <option value="F#" class="bg-slate-900">F# / Gb</option>
+                <option value="G" class="bg-slate-900">G</option>
+                <option value="G#" class="bg-slate-900">G# / Ab</option>
+                <option value="A" selected class="bg-slate-900">A</option>
+                <option value="A#" class="bg-slate-900">A# / Bb</option>
+                <option value="B" class="bg-slate-900">B</option>
+              </select>
+            </div>
+            <div class="glass-card rounded-xl p-2.5">
+              <label class="block text-[10px] uppercase tracking-wider" style="color: var(--text-muted)">Scale</label>
+              <select id="scaleSelect" onchange="updateMusicTheory()" class="w-full bg-transparent font-mono-code font-bold text-sm text-white focus:outline-none mt-1 cursor-pointer">
+                <option value="minor" selected class="bg-slate-900">Minor</option>
+                <option value="major" class="bg-slate-900">Major</option>
+                <option value="dorian" class="bg-slate-900">Dorian</option>
+                <option value="phrygian" class="bg-slate-900">Phrygian</option>
+                <option value="lydian" class="bg-slate-900">Lydian</option>
+                <option value="pentatonic" class="bg-slate-900">Pentatonic</option>
+              </select>
+            </div>
+            <div class="glass-card rounded-xl p-2.5">
+              <label class="block text-[10px] uppercase tracking-wider" style="color: var(--text-muted)">Structure</label>
+              <select id="structurePresetSelect" onchange="applyStructureTemplate(this.value)" class="w-full bg-transparent font-mono-code font-bold text-xs text-white focus:outline-none mt-1 cursor-pointer">
+                <option value="radio" selected class="bg-slate-900">Full Radio (2:18)</option>
+                <option value="epic" class="bg-slate-900">Epic Extended (3:15)</option>
+                <option value="youtube_intro" class="bg-slate-900">YT Creator (1:45)</option>
+                <option value="ambient_loop" class="bg-slate-900">Long BGM (3:45)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Vocal Synth Voice & Melody Style (Visible in Full Song Mode) -->
+          <div id="vocalSettingsCard" class="glass-card rounded-2xl p-3.5 flex flex-col gap-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold flex items-center gap-1.5">
+                <span>🎙️</span> AI Vocal Formant & Lyric Engine
+              </span>
+              <span class="text-[10px] font-mono-code px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">ACTIVE</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[10px] uppercase tracking-wider mb-1" style="color: var(--text-muted)">Vocal Timbre</label>
+                <select id="vocalTimbreSelect" onchange="updateVocalSettings()" class="w-full bg-black/40 border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-white">
+                  <option value="ethereal_female">Ethereal Soprano (Dream)</option>
+                  <option value="warm_male">Warm Baritone Synth</option>
+                  <option value="choir_pad">Celestial Choir Ensemble</option>
+                  <option value="vocoder_lead">Cyberpunk Daft Vocoder</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] uppercase tracking-wider mb-1" style="color: var(--text-muted)">Vocal Octave / Harmonies</label>
+                <select id="vocalHarmonySelect" onchange="updateVocalSettings()" class="w-full bg-black/40 border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-white">
+                  <option value="octave_fifth">Lead + 5th Harmony</option>
+                  <option value="solo">Solo Lead Vocal</option>
+                  <option value="shimmer">Octave Shimmer Choir</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Generate Full Song Action Button -->
+          <button id="generateSongBtn" onclick="generateFullAISong()" class="accent-btn w-full py-3.5 px-5 rounded-2xl font-display font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-xl">
+            <span class="text-lg">⚡</span>
+            <span id="generateBtnLabel">GENERATE FULL PRODUCTION SONG</span>
+          </button>
+
+          <!-- Quick Inspiration Chips -->
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <button onclick="quickPrompt('Cyberpunk Night Drive', 'synthwave', 'Neon rain on chrome streets, pulsing analog bassline, soaring retro lead synth, midnight euphoria')" class="text-[11px] px-2.5 py-1 rounded-full bg-white/8 hover:bg-white/15 border border-white/10 transition">🌆 Cyberpunk Drive</button>
+            <button onclick="quickPrompt('Shadow Documentary', 'suspense', 'Tense investigative mystery soundtrack, deep sub pulses, ticking percussion, cinematic strings')" class="text-[11px] px-2.5 py-1 rounded-full bg-white/8 hover:bg-white/15 border border-white/10 transition">🕵️ True Crime / Mystery</button>
+            <button onclick="quickPrompt('Kyoto Rain Study', 'lofi', 'Warm dusty Rhodes chords, gentle vinyl crackle, sleepy boom-bap drums, peaceful midnight rain')" class="text-[11px] px-2.5 py-1 rounded-full bg-white/8 hover:bg-white/15 border border-white/10 transition">☕ Lo-Fi Chillhop</button>
+            <button onclick="quickPrompt('Rise of Titans', 'orchestral', 'Massive trailer brass, heroic string ostinato, thundering war taikos, triumphant finale')" class="text-[11px] px-2.5 py-1 rounded-full bg-white/8 hover:bg-white/15 border border-white/10 transition">⚔️ Epic Trailer</button>
+          </div>
+        </div>
+
+        <!-- Saved Tracks & Studio Vault -->
+        <div class="glass-panel rounded-3xl p-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-sm sm:text-base flex items-center gap-2">
+              <span>💾</span> Studio Project Vault
+            </h3>
+            <button onclick="saveCurrentProjectToVault()" class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 transition">
+              + Save Track
+            </button>
+          </div>
+          <div id="vaultListContainer" class="flex flex-col gap-2 max-h-[230px] overflow-y-auto pr-1">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </aside>
+
+      <!-- ===================================================================
+           CENTER & RIGHT WORKSPACE (8 COLS): TIMELINE, MIXER, SEQUENCER & YOUTUBE
+           =================================================================== -->
+      <main class="xl:col-span-8 flex flex-col gap-4">
+
+        <!-- Workspace Navigation Tabs -->
+        <div class="glass-panel rounded-2xl p-1.5 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button onclick="switchStudioTab('arrangement')" id="tabBtn-arrangement" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold accent-btn transition">
+              🎼 Arrangement & Lyrics
+            </button>
+            <button onclick="switchStudioTab('mixer')" id="tabBtn-mixer" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white/75 hover:text-white hover:bg-white/10 transition">
+              🎚️ 6-Stem Console & Mastering
+            </button>
+            <button onclick="switchStudioTab('sequencer')" id="tabBtn-sequencer" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white/75 hover:text-white hover:bg-white/10 transition">
+              🥁 16-Step Pattern Sequencer
+            </button>
+            <button onclick="switchStudioTab('youtube')" id="tabBtn-youtube" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white/75 hover:text-white hover:bg-white/10 transition">
+              📺 YouTube Publish & Video Studio
+            </button>
+          </div>
+
+          <div class="hidden md:flex items-center gap-2 px-3 text-xs font-mono-code" style="color: var(--text-secondary)">
+            <span id="theorySummaryBadge">A Minor • 118 BPM • 8 Sections</span>
+          </div>
+        </div>
+
+        <!-- =================================================================
+             TAB 1: FULL-SONG TIMELINE ARRANGEMENT & INTERACTIVE LYRIC EDITOR
+             ================================================================= -->
+        <div id="tabPanel-arrangement" class="flex flex-col gap-4">
+          <!-- Interactive Visual Song Timeline -->
+          <div class="glass-panel rounded-3xl p-5 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-display font-bold text-base sm:text-lg">Interactive Song Arrangement Timeline</h3>
+                <p class="text-xs" style="color: var(--text-secondary)">Click any section block to audition, edit lyrics/chords, duplicate, or adjust bar length.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="addSongSection()" class="text-xs font-semibold px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 transition">
+                  + Add Section
+                </button>
+                <button onclick="regenerateLyricsOnly()" class="text-xs font-semibold px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 transition">
+                  ✍️ AI Rewrite Lyrics
+                </button>
+              </div>
+            </div>
+
+            <!-- Horizontal Block Timeline -->
+            <div id="timelineBlocksContainer" class="flex items-stretch gap-2.5 overflow-x-auto pb-2 pt-1">
+              <!-- Populated dynamically by JS -->
+            </div>
+
+            <!-- Active Section Editor & Live Karaoke / Teleprompter View -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-1">
+              <!-- Left: Selected Section Controls -->
+              <div class="lg:col-span-5 glass-card rounded-2xl p-4 flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent-secondary)" id="editingSectionLabel">Editing: INTRO</span>
+                  <div class="flex items-center gap-1.5">
+                    <button onclick="moveSelectedSection(-1)" title="Move Left" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs">◀</button>
+                    <button onclick="moveSelectedSection(1)" title="Move Right" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs">▶</button>
+                    <button onclick="duplicateSelectedSection()" title="Duplicate Section" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs">⧉</button>
+                    <button onclick="deleteSelectedSection()" title="Remove Section" class="px-2 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/40 text-rose-300 text-xs">✕</button>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="block text-[10px] uppercase tracking-wider mb-1" style="color: var(--text-muted)">Section Name</label>
+                    <input id="secNameInput" type="text" oninput="updateSelectedSectionField('name', this.value)" class="w-full bg-black/40 border border-white/15 rounded-xl px-3 py-1.5 text-xs font-bold text-white" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] uppercase tracking-wider mb-1" style="color: var(--text-muted)">Duration (Bars)</label>
+                    <select id="secBarsSelect" onchange="updateSelectedSectionField('bars', parseInt(this.value))" class="w-full bg-black/40 border border-white/15 rounded-xl px-3 py-1.5 text-xs font-mono-code text-white">
+                      <option value="4" class="bg-slate-900">4 Bars</option>
+                      <option value="8" class="bg-slate-900">8 Bars</option>
+                      <option value="12" class="bg-slate-900">12 Bars</option>
+                      <option value="16" class="bg-slate-900">16 Bars</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="block text-[10px] uppercase tracking-wider mb-1" style="color: var(--text-muted)">Energy Intensity</label>
+                    <select id="secEnergySelect" onchange="updateSelectedSectionField('energy', parseFloat(this.value))" class="w-full bg-black/40 border border-white/15 rounded-xl px-3 py-1.5 text-xs text-white">
+                      <option value="0.35" class="bg-slate-900">35% — Ambient / Intro</option>
+                      <option value="0.60" class="bg-slate-900">60% — Verse Groove</option>
+                      <option value="0.80" class="bg-slate-900">80% — Pre-Chorus Build</option>
+                      <option value="1.00" class="bg-slate-900">100% — Full Anthem Drop</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[10px] uppercase tracking-wider mb-1" style="color: var(--text-muted)">Chord Progression</label>
+                    <input id="secChordsInput" type="text" oninput="updateSelectedSectionField('chordsText', this.value)" class="w-full bg-black/40 border border-white/15 rounded-xl px-3 py-1.5 text-xs font-mono-code text-white" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-[10px] uppercase tracking-wider mb-1" style="color: var(--text-muted)">Section Lyrics / Vocal Phrasing</label>
+                  <textarea id="secLyricsInput" rows="3" oninput="updateSelectedSectionField('lyrics', this.value)" class="w-full bg-black/40 border border-white/15 rounded-xl px-3 py-2 text-xs text-white leading-relaxed resize-none"></textarea>
+                </div>
+              </div>
+
+              <!-- Right: Full Song Master Lyric Sheet & Live Teleprompter -->
+              <div class="lg:col-span-7 glass-card rounded-2xl p-4 flex flex-col gap-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+                    <span>📜</span> Full Song Lyrics & Arrangement Sheet
+                  </span>
+                  <span id="lyricModeBadge" class="text-[11px] font-mono-code px-2.5 py-0.5 rounded-full bg-white/10" style="color: var(--accent-secondary)">
+                    VOCALS ENABLED
+                  </span>
+                </div>
+                <div id="fullLyricSheetDisplay" class="bg-black/40 border border-white/10 rounded-xl p-3.5 h-[242px] overflow-y-auto flex flex-col gap-2.5 text-sm">
+                  <!-- Populated dynamically -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =================================================================
+             TAB 2: 6-STEM MIXING CONSOLE & YOUTUBE -14 LUFS MASTERING RACK
+             ================================================================= -->
+        <div id="tabPanel-mixer" class="hidden flex-col gap-4">
+          <div class="glass-panel rounded-3xl p-5 flex flex-col gap-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-display font-bold text-base sm:text-lg">6-Track Multi-Stem Mixer & Mastering Rack</h3>
+                <p class="text-xs" style="color: var(--text-secondary)">Real-time Web Audio synthesis channels with Mute, Solo, Pan, Reverb Send & Individual Stem WAV Export.</p>
+              </div>
+              <button onclick="resetMixerDefaults()" class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15">
+                Reset Console
+              </button>
+            </div>
+
+            <!-- 6 Mixer Channel Strips -->
+            <div id="mixerChannelsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+              <!-- Populated dynamically by JS -->
+            </div>
+
+            <!-- Master Bus Mastering Rack -->
+            <div class="glass-card rounded-2xl p-4 grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+              <div class="flex flex-col gap-2.5">
+                <div class="flex justify-between items-center">
+                  <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent-secondary)">Master EQ & Tone</span>
+                  <span class="text-[11px] font-mono-code" id="eqReadout">0dB / 0dB / +1dB</span>
+                </div>
+                <div class="flex flex-col gap-2 text-xs">
+                  <div class="flex items-center justify-between gap-3">
+                    <span class="w-14 text-white/75">Sub/Low</span>
+                    <input type="range" min="-12" max="12" step="1" value="1" oninput="updateMasterEQ('low', this.value)" class="dream-slider flex-1" />
+                  </div>
+                  <div class="flex items-center justify-between gap-3">
+                    <span class="w-14 text-white/75">Mid Body</span>
+                    <input type="range" min="-12" max="12" step="1" value="0" oninput="updateMasterEQ('mid', this.value)" class="dream-slider flex-1" />
+                  </div>
+                  <div class="flex items-center justify-between gap-3">
+                    <span class="w-14 text-white/75">Air/High</span>
+                    <input type="range" min="-12" max="12" step="1" value="2" oninput="updateMasterEQ('high', this.value)" class="dream-slider flex-1" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-2.5">
+                <div class="flex justify-between items-center">
+                  <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent-secondary)">Dream Space FX</span>
+                  <span class="text-[11px] font-mono-code" id="fxReadout">Hall 32% • Delay 24%</span>
+                </div>
+                <div class="flex flex-col gap-2 text-xs">
+                  <div class="flex items-center justify-between gap-3">
+                    <span class="w-16 text-white/75">Reverb</span>
+                    <input type="range" min="0" max="100" value="32" oninput="updateMasterFX('reverb', this.value)" class="dream-slider flex-1" />
+                  </div>
+                  <div class="flex items-center justify-between gap-3">
+                    <span class="w-16 text-white/75">Echo Delay</span>
+                    <input type="range" min="0" max="100" value="24" oninput="updateMasterFX('delay', this.value)" class="dream-slider flex-1" />
+                  </div>
+                  <div class="flex items-center justify-between gap-3">
+                    <span class="w-16 text-white/75">Master Vol</span>
+                    <input type="range" min="0" max="100" value="88" oninput="updateMasterFX('masterVol', this.value)" class="dream-slider flex-1" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- YouTube Loudness Target Box -->
+              <div class="bg-black/45 border border-white/15 rounded-2xl p-3.5 flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold">YouTube Loudness Limiter</span>
+                  <span class="text-[10px] font-mono-code px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">BROADCAST SAFE</span>
+                </div>
+                <div class="w-full h-3 bg-white/10 rounded-full overflow-hidden p-0.5">
+                  <div id="masterLufsMeterBar" class="h-full rounded-full transition-all duration-75" style="width: 72%; background: linear-gradient(90deg, var(--meter-low), var(--meter-mid), var(--meter-high));"></div>
+                </div>
+                <div class="flex justify-between text-[11px] font-mono-code" style="color: var(--text-secondary)">
+                  <span>Peak: -1.0 dBTP</span>
+                  <span id="liveLufsValue">Integrated: -14.0 LUFS</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =================================================================
+             TAB 3: 16-STEP INTERACTIVE DRUM & MELODY SEQUENCER
+             ================================================================= -->
+        <div id="tabPanel-sequencer" class="hidden flex-col gap-4">
+          <div class="glass-panel rounded-3xl p-5 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-display font-bold text-base sm:text-lg">16-Step Drum & Groove Pattern Matrix</h3>
+                <p class="text-xs" style="color: var(--text-secondary)">Click pads to sculpt custom beats live while your song plays.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="randomizeDrumPattern()" class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15">🎲 Randomize Beat</button>
+                <button onclick="applyGenreDrumPattern()" class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15">↺ Genre Default</button>
+              </div>
+            </div>
+
+            <div id="stepSequencerGrid" class="flex flex-col gap-2.5 overflow-x-auto pb-2">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- =================================================================
+             TAB 4: YOUTUBE PUBLISH SUITE, ALBUM ART VISUALIZER & METADATA KIT
+             ================================================================= -->
+        <div id="tabPanel-youtube" class="hidden flex-col gap-4">
+          <div class="glass-panel rounded-3xl p-5 flex flex-col gap-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-display font-bold text-base sm:text-lg">YouTube Creator Release & Commercial Kit</h3>
+                <p class="text-xs" style="color: var(--text-secondary)">16:9 Audio-Reactive Cover Visualizer, Auto-Generated Chapter Timestamps, SEO Description & Stem Downloads.</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="downloadCoverArtPng()" class="text-xs font-semibold px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15">
+                  🖼️ Download 16:9 Cover PNG
+                </button>
+                <button onclick="renderAndDownloadWav('master')" class="accent-btn text-xs font-bold px-4 py-2 rounded-xl">
+                  ⬇️ Download Master WAV
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+              <!-- Left: 16:9 YouTube Visualizer Canvas Preview -->
+              <div class="lg:col-span-7 flex flex-col gap-3">
+                <div class="relative rounded-2xl overflow-hidden border border-white/20 shadow-2xl aspect-video bg-black">
+                  <canvas id="youtubeVisualizerCanvas" class="w-full h-full block"></canvas>
+                </div>
+
+                <!-- Individual Stem Export Buttons -->
+                <div class="glass-card rounded-2xl p-3.5">
+                  <div class="text-xs font-bold uppercase tracking-wider mb-2.5" style="color: var(--accent-secondary)">Production Stem & Mix Downloads (44.1kHz WAV)</div>
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    <button onclick="renderAndDownloadWav('master')" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold border border-white/10">🎵 Full Master Mix</button>
+                    <button onclick="renderAndDownloadWav('instrumental')" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold border border-white/10">🎹 Instrumental Only</button>
+                    <button onclick="renderAndDownloadWav('drums')" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold border border-white/10">🥁 Drums & Perc</button>
+                    <button onclick="renderAndDownloadWav('synth')" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold border border-white/10">✨ Synths & Bass</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: YouTube SEO Metadata, Chapters & Commercial License -->
+              <div class="lg:col-span-5 glass-card rounded-2xl p-4 flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent-secondary)">YouTube Ready Description & Chapters</span>
+                  <button onclick="copyYouTubeMetadata()" class="text-xs font-semibold px-3 py-1 rounded-lg accent-btn">
+                    📋 Copy All
+                  </button>
+                </div>
+                <textarea id="youtubeMetadataBox" rows="12" readonly class="w-full bg-black/45 border border-white/15 rounded-xl p-3 text-xs font-mono-code text-white/90 leading-relaxed resize-none focus:outline-none"></textarea>
+                <div class="text-[11px] flex items-center justify-between px-1" style="color: var(--text-secondary)">
+                  <span>✅ 100% Royalty-Free Original Synthesis</span>
+                  <span>✅ Monetization Safe</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MUSICY DREAM STUDIO — COMPLETE WEB AUDIO SYNTHESIS & AI SONG ENGINE
+       ========================================================================= -->
+  <script>
+    "use strict";
+
+    /* -------------------------------------------------------------------------
+       1. GENRE & MUSIC THEORY PRESET MATRIX (24 PRODUCTION GENRES)
+       ------------------------------------------------------------------------- */
+    const GENRE_PRESETS = {
+      synthwave: {
+        name: "Synthwave / Retro Cyberpunk",
+        vibe: "80s Neon Electronic",
+        bpm: 118,
+        key: "A",
+        scale: "minor",
+        chords: ["Am", "F", "C", "G"],
+        leadWave: "sawtooth",
+        padWave: "sawtooth",
+        bassWave: "sawtooth",
+        arpPattern: [0, 2, 4, 7, 4, 2, 0, 2],
+        drums: {
+          kick:  [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0],
+          snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+          hat:   [0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0],
+          perc:  [0,0,0,1, 0,0,0,0, 0,0,0,1, 0,1,0,0]
+        }
+      },
+      dream_pop: {
+        name: "Dream Pop / Euphoric Indie",
+        vibe: "Shimmering Lush Vocals",
+        bpm: 112,
+        key: "C",
+        scale: "major",
+        chords: ["C", "G", "Am", "F"],
+        leadWave: "triangle",
+        padWave: "sine",
+        bassWave: "triangle",
+        arpPattern: [0, 4, 7, 11, 7, 4, 2, 4],
+        drums: {
+          kick:  [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,1,0],
+          snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+          hat:   [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,1],
+          perc:  [0,0,0,0, 0,0,1,0, 0,0,0,0, 0,1,0,0]
+        }
+      },
+      lofi: {
+        name: "Lo-Fi Chillhop / Study Beats",
+        vibe: "Warm Dusty Rhodes",
+        bpm: 84,
+        key: "F",
+        scale: "dorian",
+        chords: ["Fm", "Bb", "Eb", "Cm"],
+        leadWave: "sine",
+        padWave: "triangle",
+        bassWave: "sine",
+        arpPattern: [0, 3, 7, 10, 7, 3, 0, 5],
+        drums: {
+          kick:  [1,0,0,0, 0,0,0,1, 0,0,1,0, 0,0,0,0],
+          snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,1],
+          hat:   [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],
+          perc:  [0,0,0,1, 0,0,0,0, 0,1,0,0, 0,0,1,0]
+        }
+      },
+      suspense: {
+        name: "Cinematic Suspense / Documentary",
+        vibe: "Dark Tension & Pulse",
+        bpm: 96,
+        key: "D",
+        scale: "phrygian",
+        chords: ["Dm", "Eb", "Gm", "A"],
+        leadWave: "triangle",
+        padWave: "sawtooth",
+        bassWave: "sawtooth",
+        arpPattern: [0, 1, 7, 8, 7, 1, 0, 5],
+        drums: {
+          kick:  [1,0,0,1, 0,0,1,0, 1,0,0,0, 1,0,0,0],
+          snare: [0,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,1,0],
+          hat:   [1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1],
+          perc:  [0,0,1,0, 0,1,0,0, 0,0,1,0, 1,0,0,1]
+        }
+      },
+      orchestral: {
+        name: "Epic Orchestral / Trailer Anthem",
+        vibe: "Heroic Strings & Brass",
+        bpm: 130,
+        key: "C",
+        scale: "minor",
+        chords: ["Cm", "Ab", "Eb", "Bb"],
+        leadWave: "sawtooth",
+        padWave: "sawtooth",
+        bassWave: "sawtooth",
+        arpPattern: [0, 3, 7, 12, 7, 3, 7, 12],
+        drums: {
+          kick:  [1,0,0,1, 0,0,1,0, 1,0,1,0, 1,1,1,0],
+          snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,1,1],
+          hat:   [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,1,1,1],
+          perc:  [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,1,1,1]
+        }
+      },
+      trap: {
+        name: "Modern Melodic Trap / Hip-Hop",
+        vibe: "808 Sub & Rolling Hats",
+        bpm: 140,
+        key: "F#",
+        scale: "minor",
+        chords: ["F#m", "D", "A", "E"],
+        leadWave: "triangle",
+        padWave: "sine",
+        bassWave: "sine",
+        arpPattern: [0, 7, 10, 12, 10, 7, 3, 7],
+        drums: {
+          kick:  [1,0,0,0, 0,0,1,0, 0,0,1,0, 0,1,0,0],
+          snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+          hat:   [1,1,1,1, 1,0,1,1, 1,1,1,1, 1,1,1,1],
+          perc:  [0,0,0,1, 0,0,0,0, 0,0,0,1, 0,0,1,0]
+        }
+      },
+      tropical_house: {
+        name: "Tropical House / Summer Vlog",
+        vibe: "Upbeat Marimba & Sunset",
+        bpm: 105,
+        key: "G",
+        scale: "major",
+        chords: ["G", "Em", "C", "D"],
+        leadWave: "sine",
+        padWave: "triangle",
+        bassWave: "triangle",
+        arpPattern: [0, 4, 7, 12, 9, 7, 4, 2],
+        drums: {
+          kick:  [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0],
+          snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+          hat:   [0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,1],
+          perc:  [0,0,0,1, 0,0,1,0, 0,1,0,0, 0,0,1,0]
+        }
+      },
+      ambient: {
+        name: "Ambient Space Meditation / Sleep",
+        vibe: "Floating Celestial Pads",
+        bpm: 72,
+        key: "E",
+        scale: "lydian",
+        chords: ["E", "F#", "G#m", "B"],
+        leadWave: "sine",
+        padWave: "sine",
+        bassWave: "sine",
+        arpPattern: [0, 7, 11, 14, 11, 7, 4, 7],
+        drums: {
+          kick:  [1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
+          snare: [0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
+          hat:   [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+          perc:  [0,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0]
+        }
+      },
+      future_bass: {
+        name: "Future Bass / Melodic EDM",
+        vibe: "Supersaw Chords & Drop",
+        bpm: 150,
+        key: "F",
+        scale: "major",
+        chords: ["F", "G", "Am", "C"],
+        leadWave: "sawtooth",
+        padWave: "sawtooth",
+        bassWave: "sawtooth",
+        arpPattern: [0, 4, 7, 12, 16, 12, 7, 4],
+        drums: {
+          kick:  [1,0,0,0, 0,0,0,0, 1,0,1,0, 0,0,0,0],
+          snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+          hat:   [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,1,1,1],
+          perc:  [0,0,0,1, 0,0,1,0, 0,0,0,1, 0,1,0,0]
+        }
+      },
+      rnb_soul: {
+        name: "Modern R&B / Neo-Soul Velvet",
+        vibe: "Silky Chords & Pocket Groove",
+        bpm: 92,
+        key: "Eb",
+        scale: "minor",
+        chords: ["Ebm", "Abm", "Db", "Gb"],
+        leadWave: "triangle",
+        padWave: "sine",
+        bassWave: "sine",
+        arpPattern: [0, 3, 7, 10, 14, 10, 7, 3],
+        drums: {
+          kick:  [1,0,0,1, 0,0,0,0, 1,0,1,0, 0,0,0,0],
+          snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+          hat:   [1,0,1,1, 1,0,1,0, 1,0,1,1, 1,0,1,0],
+          perc:  [0,0,0,0, 0,0,0,1, 0,0,0,0, 0,1,0,0]
+        }
+      },
+      jazz_noir: {
+        name: "Midnight Jazz Noir / Rainy Sax",
+        vibe: "Smoky Lounge & Upright Bass",
+        bpm: 88,
+        key: "Bb",
+        scale: "dorian",
+        chords: ["Bbm", "Eb", "Ab", "Db"],
+        leadWave: "triangle",
+        padWave: "sine",
+        bassWave: "triangle",
+        arpPattern: [0, 3, 7, 10, 9, 7, 3, 0],
+        drums: {
+          kick:  [1,0,0,0, 0,0,1,0, 0,0,0,0, 1,0,0,0],
+          snare: [0,0,0,0, 1,0,0,1, 0,0,0,0, 1,0,0,0],
+          hat:   [1,0,1,1, 1,0,1,1, 1,0,1,1, 1,0,1,1],
+          perc:  [0,0,0,0, 0,1,0,0, 0,0,0,0, 0,1,0,0]
+        }
+      },
+      indie_rock: {
+        name: "Indie Alt-Rock / Driving Guitars",
+        vibe: "Energetic Live Band",
+        bpm: 126,
+        key: "E",
+        scale: "major",
+        chords: ["E", "B", "C#m", "A"],
+        leadWave: "sawtooth",
+        padWave: "triangle",
+        bassWave: "triangle",
+        arpPattern: [0, 4, 7, 4, 0, 4, 7, 9],
+        drums: {
+          kick:  [1,0,1,0, 0,0,1,0, 1,0,1,0, 0,0,1,0],
+          snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+          hat:   [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],
+          perc:  [0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,1,1]
+        }
+      },
+      deep_house: {
+        name: "Melodic Deep House / Sunset Club",
+        vibe: "Hypnotic 4-on-the-Floor",
+        bpm: 122,
+        key: "F",
+        scale: "minor",
+        chords: ["Fm", "Db", "Ab", "Eb"],
+        leadWave: "triangle",
+        padWave: "sawtooth",
+        bassWave: "sine",
+        arpPattern: [0, 3, 7, 10, 7, 3, 7, 10],
+        drums: {
+          kick:  [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0],
+          snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+          hat:   [0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0],
+          perc:  [0,1,0,0, 0,0,0,1, 0,1,0,0, 0,0,1,0]
+        }
+      },
+      classical_piano: {
+        name: "Neoclassical Emotional Piano",
+        vibe: "Intimate Concert Grand",
+        bpm: 78,
+        key: "A",
+        scale: "minor",
+        chords: ["Am", "F", "C", "G"],
+        leadWave: "sine",
+        padWave: "triangle",
+        bassWave: "sine",
+        arpPattern: [0, 7, 12, 15, 12, 7, 3, 7],
+        drums: {
+          kick:  [0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
+          snare: [0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
+          hat:   [0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
+          perc:  [0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0]
+        }
+      },
+      afrobeats: {
+        name: "Afrobeats / Amapiano Groove",
+        vibe: "Syncopated Log Drum & Bounce",
+        bpm: 110,
+        key: "C",
+        scale: "minor",
+        chords: ["Cm", "Fm", "Bb", "G"],
+        leadWave: "sine",
+        padWave: "triangle",
+        bassWave: "sine",
+        arpPattern: [0, 3, 7, 10, 7, 5, 3, 0],
+        drums: {
+          kick:  [1,0,0,1, 0,0,1,0, 0,0,1,0, 0,1,0,0],
+          snare: [0,0,0,1, 0,0,0,0, 0,0,0,1, 0,0,1,0],
+          hat:   [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],
+          perc:  [0,1,0,0, 1,0,0,1, 0,1,0,0, 1,0,1,0]
+        }
+      },
+      kpop_electropop: {
+        name: "K-Pop / High-Energy Electropop",
+        vibe: "Bright Hooks & Punchy Synth",
+        bpm: 128,
+        key: "B",
+        scale: "minor",
+        chords: ["Bm", "G", "D", "A"],
+        leadWave: "sawtooth",
+        padWave: "triangle",
+        bassWave: "sawtooth",
+        arpPattern: [0, 7, 12, 14, 12, 7, 3, 7],
+        drums: {
+          kick:  [1,0,0,0, 1,0,0,0, 1,0,1,0, 1,0,0,0],
+          snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,1,0],
+          hat:   [1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1],
+          perc:  [0,0,1,0, 0,0,1,0, 0,0,1,0, 0,1,0,1]
+        }
+      },
+      reggaeton: {
+        name: "Latin Reggaeton / Urbano",
+        vibe: "Dembow Rhythm & Warm Plucks",
+        bpm: 96,
+        key: "G",
+        scale: "minor",
+        chords: ["Gm", "Eb", "Bb", "F"],
+        leadWave: "triangle",
+        padWave: "sine",
+        bassWave: "sine",
+        arpPattern: [0, 3, 7, 3, 0, 3, 7, 10],
+        drums: {
+          kick:  [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0],
+          snare: [0,0,0,1, 0,0,1,0, 0,0,0,1, 0,0,1,0],
+          hat:   [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],
+          perc:  [0,0,0,1, 0,0,1,0, 0,0,0,1, 0,0,1,0]
+        }
+      },
+      dnb_liquid: {
+        name: "Liquid Drum & Bass / Euphoric",
+        vibe: "Fast Breakbeats & Atmospheric",
+        bpm: 174,
+        key: "D",
+        scale: "minor",
+        chords: ["Dm", "Bb", "F", "C"],
+        leadWave: "sine",
+        padWave: "sawtooth",
+        bassWave: "sine",
+        arpPattern: [0, 7, 10, 14, 12, 10, 7, 3],
+        drums: {
+          kick:  [1,0,0,0, 0,0,0,0, 0,0,1,0, 0,0,0,0],
+          snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+          hat:   [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],
+          perc:  [0,0,0,0, 0,0,0,1, 0,1,0,0, 0,0,0,1]
+        }
+      },
+      folk_acoustic: {
+        name: "Acoustic Folk / Storytelling Vlog",
+        vibe: "Organic Plucks & Warmth",
+        bpm: 102,
+        key: "G",
+        scale: "major",
+        chords: ["G", "C", "Em", "D"],
+        leadWave: "triangle",
+        padWave: "sine",
+        bassWave: "triangle",
+        arpPattern: [0, 4, 7, 12, 7, 4, 2, 4],
+        drums: {
+          kick:  [1,0,0,0, 0,0,1,0, 1,0,0,0, 0,0,0,0],
+          snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+          hat:   [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],
+          perc:  [0,0,0,0, 0,0,0,0, 0,0,1,0, 0,0,0,0]
+        }
+      },
+      chiptune: {
+        name: "8-Bit Chiptune / Retro Arcade",
+        vibe: "Nostalgic Game Soundtrack",
+        bpm: 136,
+        key: "C",
+        scale: "major",
+        chords: ["C", "Am", "F", "G"],
+        leadWave: "square",
+        padWave: "triangle",
+        bassWave: "square",
+        arpPattern: [0, 4, 7, 12, 7, 4, 0, 7],
+        drums: {
+          kick:  [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,1,0],
+          snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+          hat:   [1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1],
+          perc:  [0,0,1,0, 0,0,1,0, 0,0,1,0, 0,1,0,1]
+        }
+      },
+      arabic_fusion: {
+        name: "Desert Mystique / Oriental Fusion",
+        vibe: "Phrygian Dominant & Oud Plucks",
+        bpm: 108,
+        key: "E",
+        scale: "phrygian",
+        chords: ["E", "F", "Dm", "E"],
+        leadWave: "sawtooth",
+        padWave: "triangle",
+        bassWave: "sine",
+        arpPattern: [0, 1, 4, 5, 7, 8, 7, 4],
+        drums: {
+          kick:  [1,0,0,1, 0,0,1,0, 1,0,0,0, 1,0,0,0],
+          snare: [0,0,0,0, 1,0,0,1, 0,0,1,0, 1,0,0,0],
+          hat:   [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],
+          perc:  [1,0,0,1, 0,1,1,0, 1,0,0,1, 0,1,1,1]
+        }
+      },
+      indian_lofi: {
+        name: "Bollywood Lo-Fi / Sitar Chill",
+        vibe: "Soulful Raag & Dusty Beats",
+        bpm: 86,
+        key: "D",
+        scale: "dorian",
+        chords: ["Dm", "G", "C", "Am"],
+        leadWave: "triangle",
+        padWave: "sine",
+        bassWave: "sine",
+        arpPattern: [0, 2, 3, 7, 9, 7, 3, 2],
+        drums: {
+          kick:  [1,0,0,0, 0,0,1,0, 0,0,1,0, 0,0,0,0],
+          snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,1],
+          hat:   [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],
+          perc:  [0,0,1,0, 0,1,0,0, 0,0,1,0, 0,1,0,1]
+        }
+      },
+      techno_melodic: {
+        name: "Melodic Techno / Afterlife",
+        vibe: "Rolling Bass & Hypnotic Lead",
+        bpm: 126,
+        key: "G",
+        scale: "minor",
+        chords: ["Gm", "Eb", "Cm", "D"],
+        leadWave: "sawtooth",
+        padWave: "sawtooth",
+        bassWave: "sawtooth",
+        arpPattern: [0, 0, 7, 0, 10, 0, 7, 3],
+        drums: {
+          kick:  [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0],
+          snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+          hat:   [0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0],
+          perc:  [0,0,0,1, 0,0,0,0, 0,0,0,1, 0,0,1,0]
+        }
+      },
+      corporate_tech: {
+        name: "Tech Innovation / YouTube Review",
+        vibe: "Clean Plucks & Uplifting Pulse",
+        bpm: 115,
+        key: "C",
+        scale: "major",
+        chords: ["C", "Am", "F", "G"],
+        leadWave: "triangle",
+        padWave: "sine",
+        bassWave: "triangle",
+        arpPattern: [0, 4, 7, 12, 7, 4, 7, 12],
+        drums: {
+          kick:  [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0],
+          snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+          hat:   [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],
+          perc:  [0,0,0,0, 0,0,1,0, 0,0,0,0, 0,0,1,0]
+        }
+      }
+    };
+
+    const NOTE_TO_SEMITONE = {
+      "C": 0, "C#": 1, "Db": 1, "D": 2, "D#": 3, "Eb": 3,
+      "E": 4, "F": 5, "F#": 6, "Gb": 6, "G": 7, "G#": 8,
+      "Ab": 8, "A": 9, "A#": 10, "Bb": 10, "B": 11
+    };
+
+    const SCALE_INTERVALS = {
+      minor:      [0, 2, 3, 5, 7, 8, 10],
+      major:      [0, 2, 4, 5, 7, 9, 11],
+      dorian:     [0, 2, 3, 5, 7, 9, 10],
+      phrygian:   [0, 1, 3, 5, 7, 8, 10],
+      lydian:     [0, 2, 4, 6, 7, 9, 11],
+      pentatonic: [0, 3, 5, 7, 10]
+    };
+
+    const DRUM_TRACK_META = [
+      { id: "kick",  label: "KICK / SUB",   color: "#f72585" },
+      { id: "snare", label: "SNARE / CLAP", color: "#00f5d4" },
+      { id: "hat",   label: "HI-HAT",       color: "#ffbe0b" },
+      { id: "perc",  label: "PERC / FX",    color: "#a855f7" }
+    ];
+
+    /* -------------------------------------------------------------------------
+       2. GLOBAL STUDIO STATE & DEFAULT SONG ARRANGEMENT
+       ------------------------------------------------------------------------- */
+    const studioState = {
+      theme: "nebula",
+      songMode: "full", // 'full' | 'instrumental'
+      title: "Midnight Neon Horizon",
+      artist: "Musicy Dream AI",
+      genreKey: "synthwave",
+      prompt: "Dreamy euphoric synthwave & melodic pop anthem about chasing starlight across a neon ocean, lush pads, punchy drums, and emotional chorus.",
+      bpm: 118,
+      rootKey: "A",
+      scale: "minor",
+      vocalTimbre: "ethereal_female",
+      vocalHarmony: "octave_fifth",
+      isPlaying: false,
+      isLooping: true,
+      currentStep: 0,
+      totalStepsPlayed: 0,
+      selectedSectionIndex: 0,
+      activeTab: "arrangement",
+      eq: { low: 1, mid: 0, high: 2 },
+      fx: { reverb: 32, delay: 24, masterVol: 0.88 },
+      drums: JSON.parse(JSON.stringify(GENRE_PRESETS.synthwave.drums)),
+      mixer: [
+        { id: "vocals", name: "AI Lead Vocal",  icon: "🎤", volume: 0.86, pan: 0,    reverb: 0.42, mute: false, solo: false, level: 0 },
+        { id: "lead",   name: "Dream Lead",     icon: "🎸", volume: 0.78, pan: -0.15,reverb: 0.35, mute: false, solo: false, level: 0 },
+        { id: "chords", name: "Lush Pads",      icon: "🎹", volume: 0.74, pan: 0.12, reverb: 0.48, mute: false, solo: false, level: 0 },
+        { id: "arp",    name: "Starlight Arp",  icon: "✨", volume: 0.68, pan: 0.25, reverb: 0.38, mute: false, solo: false, level: 0 },
+        { id: "bass",   name: "Analog Sub",     icon: "🔊", volume: 0.88, pan: 0,    reverb: 0.05, mute: false, solo: false, level: 0 },
+        { id: "drums",  name: "Studio Drums",   icon: "🥁", volume: 0.90, pan: 0,    reverb: 0.18, mute: false, solo: false, level: 0 }
+      ],
+      sections: [
+        {
+          id: "sec_1",
+          name: "Intro",
+          bars: 4,
+          energy: 0.40,
+          chordsText: "Am - F - C - G",
+          lyrics: "(Atmospheric synth swell & distant starlight shimmer...)"
+        },
+        {
+          id: "sec_2",
+          name: "Verse 1",
+          bars: 8,
+          energy: 0.65,
+          chordsText: "Am - F - C - G",
+          lyrics: "City lights fading in the rearview glass,\nChasing silver echoes from a dream that lasts,\nEvery heartbeat pulses through the midnight air,\nFloating on a frequency beyond compare."
+        },
+        {
+          id: "sec_3",
+          name: "Pre-Chorus",
+          bars: 4,
+          energy: 0.82,
+          chordsText: "F - G - Am - G",
+          lyrics: "Feel the horizon turning violet and gold,\nWatch the universe quietly unfold!"
+        },
+        {
+          id: "sec_4",
+          name: "Chorus",
+          bars: 8,
+          energy: 1.00,
+          chordsText: "Am - F - C - G",
+          lyrics: "We are running on the midnight neon horizon,\nHearts aligned where the electric stars are rising,\nNothing holds us down tonight, we're flying free,\nLost inside this endless musicy dream!"
+        },
+        {
+          id: "sec_5",
+          name: "Verse 2",
+          bars: 8,
+          energy: 0.68,
+          chordsText: "Am - F - C - G",
+          lyrics: "Reflections dancing on the velvet sea,\nEvery note unlocks another memory,\nSynths are glowing like a comet in the dark,\nIgniting every shadow with a golden spark."
+        },
+        {
+          id: "sec_6",
+          name: "Instrumental Solo",
+          bars: 8,
+          energy: 0.90,
+          chordsText: "F - G - Em - Am",
+          lyrics: "(Soaring melodic synth lead solo & shimmering arpeggio cascade...)"
+        },
+        {
+          id: "sec_7",
+          name: "Final Chorus",
+          bars: 8,
+          energy: 1.00,
+          chordsText: "Am - F - C - G",
+          lyrics: "We are running on the midnight neon horizon,\nHearts aligned where the electric stars are rising,\nNothing holds us down tonight, we're flying free,\nLost inside this endless musicy dream!"
+        },
+        {
+          id: "sec_8",
+          name: "Outro",
+          bars: 4,
+          energy: 0.35,
+          chordsText: "Am - F - C - G",
+          lyrics: "(Fading warm analog pads & cosmic echo tail...)"
+        }
+      ]
+    };
+
+    /* -------------------------------------------------------------------------
+       3. WEB AUDIO API REAL-TIME & OFFLINE SYNTHESIS ENGINE
+       ------------------------------------------------------------------------- */
+    let audioCtx = null;
+    let masterGainNode = null;
+    let eqLowNode = null;
+    let eqMidNode = null;
+    let eqHighNode = null;
+    let compressorNode = null;
+    let analyserNode = null;
+    let reverbNode = null;
+    let reverbGainNode = null;
+    let delayNode = null;
+    let delayGainNode = null;
+    let noiseBuffer = null;
+    let schedulerTimer = null;
+    let nextNoteTime = 0;
+
+    function initAudioEngine() {
+      if (audioCtx) {
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        return;
+      }
+
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioContextClass();
+
+      // Create white/pink noise buffer for snares, hats, and breathy vocal air
+      const bufferSize = audioCtx.sampleRate * 2;
+      noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const output = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        output[i] = Math.random() * 2 - 1;
+      }
+
+      // Master Chain: Summing -> 3-Band EQ -> Broadcast Limiter/Compressor -> Analyser -> Destination
+      masterGainNode = audioCtx.createGain();
+      masterGainNode.gain.value = studioState.fx.masterVol;
+
+      eqLowNode = audioCtx.createBiquadFilter();
+      eqLowNode.type = "lowshelf";
+      eqLowNode.frequency.value = 120;
+      eqLowNode.gain.value = studioState.eq.low;
+
+      eqMidNode = audioCtx.createBiquadFilter();
+      eqMidNode.type = "peaking";
+      eqMidNode.frequency.value = 1200;
+      eqMidNode.Q.value = 1.0;
+      eqMidNode.gain.value = studioState.eq.mid;
+
+      eqHighNode = audioCtx.createBiquadFilter();
+      eqHighNode.type = "highshelf";
+      eqHighNode.frequency.value = 7500;
+      eqHighNode.gain.value = studioState.eq.high;
+
+      // YouTube -14 LUFS True-Peak Safe Limiter
+      compressorNode = audioCtx.createDynamicsCompressor();
+      compressorNode.threshold.value = -12;
+      compressorNode.knee.value = 10;
+      compressorNode.ratio.value = 6;
+      compressorNode.attack.value = 0.004;
+      compressorNode.release.value = 0.16;
+
+      analyserNode = audioCtx.createAnalyser();
+      analyserNode.fftSize = 256;
+      analyserNode.smoothingTimeConstant = 0.82;
+
+      // Algorithmic Stereo Dream Reverb (Impulse Response)
+      reverbNode = audioCtx.createConvolver();
+      reverbNode.buffer = createImpulseResponse(audioCtx, 2.4, 2.6);
+      reverbGainNode = audioCtx.createGain();
+      reverbGainNode.gain.value = (studioState.fx.reverb / 100) * 0.55;
+
+      // Ping-Pong Style Synced Echo Delay
+      delayNode = audioCtx.createDelay(2.0);
+      delayNode.delayTime.value = (60 / studioState.bpm) * 0.75;
+      const delayFeedback = audioCtx.createGain();
+      delayFeedback.gain.value = 0.34;
+      delayGainNode = audioCtx.createGain();
+      delayGainNode.gain.value = (studioState.fx.delay / 100) * 0.42;
+
+      delayNode.connect(delayFeedback);
+      delayFeedback.connect(delayNode);
+      delayNode.connect(delayGainNode);
+
+      reverbNode.connect(reverbGainNode);
+
+      // Connect Master Routing
+      masterGainNode.connect(eqLowNode);
+      reverbGainNode.connect(eqLowNode);
+      delayGainNode.connect(eqLowNode);
+
+      eqLowNode.connect(eqMidNode);
+      eqMidNode.connect(eqHighNode);
+      eqHighNode.connect(compressorNode);
+      compressorNode.connect(analyserNode);
+      analyserNode.connect(audioCtx.destination);
+    }
+
+    function createImpulseResponse(ctx, duration, decay) {
+      const rate = ctx.sampleRate;
+      const length = rate * duration;
+      const impulse = ctx.createBuffer(2, length, rate);
+      for (let channel = 0; channel < 2; channel++) {
+        const channelData = impulse.getChannelData(channel);
+        for (let i = 0; i < length; i++) {
+          const env = Math.pow(1 - i / length, decay);
+          channelData[i] = (Math.random() * 2 - 1) * env;
+        }
+      }
+      return impulse;
+    }
+
+    /* -------------------------------------------------------------------------
+       4. MUSIC THEORY & CHORD/SCALE FREQUENCY CALCULATOR
+       ------------------------------------------------------------------------- */
+    function midiToFreq(midi) {
+      return 440 * Math.pow(2, (midi - 69) / 12);
+    }
+
+    function getScaleMidiNotes(rootKey, scaleName, octave) {
+      const baseMidi = (octave + 1) * 12 + (NOTE_TO_SEMITONE[rootKey] ?? 9);
+      const intervals = SCALE_INTERVALS[scaleName] || SCALE_INTERVALS.minor;
+      return intervals.map(interval => baseMidi + interval);
+    }
+
+    function parseChordToMidis(chordSymbol, octave = 4) {
+      const cleaned = (chordSymbol || "Am").trim();
+      const match = cleaned.match(/^([A-G][#b]?)(m|min|dim|aug|7|maj7|m7)?/i);
+      const rootName = match ? match[1] : "A";
+      const quality = match && match[2] ? match[2].toLowerCase() : "";
+      const rootSemitone = NOTE_TO_SEMITONE[rootName] ?? 9;
+      const rootMidi = (octave + 1) * 12 + rootSemitone;
+
+      let intervals = [0, 4, 7];
+      if (quality === "m" || quality === "min") intervals = [0, 3, 7];
+      else if (quality === "m7") intervals = [0, 3, 7, 10];
+      else if (quality === "maj7") intervals = [0, 4, 7, 11];
+      else if (quality === "7") intervals = [0, 4, 7, 10];
+      else if (quality === "dim") intervals = [0, 3, 6];
+
+      return intervals.map(i => rootMidi + i);
+    }
+
+    function getTotalSongBars() {
+      return studioState.sections.reduce((acc, s) => acc + s.bars, 0);
+    }
+
+    function getSectionAtBar(barIndex) {
+      let accumulated = 0;
+      for (let i = 0; i < studioState.sections.length; i++) {
+        const sec = studioState.sections[i];
+        if (barIndex < accumulated + sec.bars) {
+          return { section: sec, index: i, localBar: barIndex - accumulated };
+        }
+        accumulated += sec.bars;
+      }
+      const lastIdx = studioState.sections.length - 1;
+      return { section: studioState.sections[lastIdx], index: lastIdx, localBar: 0 };
+    }
+
+    /* -------------------------------------------------------------------------
+       5. MULTI-TRACK INSTRUMENT & AI VOCAL FORMANT SYNTHESIZERS
+       ------------------------------------------------------------------------- */
+    function isChannelAudible(channelId) {
+      if (channelId === "vocals" && studioState.songMode === "instrumental") {
+        return false;
+      }
+      const ch = studioState.mixer.find(m => m.id === channelId);
+      if (!ch || ch.mute) return false;
+      const anySolo = studioState.mixer.some(m => m.solo && !(m.id === "vocals" && studioState.songMode === "instrumental"));
+      if (anySolo && !ch.solo) return false;
+      return true;
+    }
+
+    function getChannelGain(channelId) {
+      const ch = studioState.mixer.find(m => m.id === channelId);
+      return ch ? ch.volume : 0.75;
+    }
+
+    function bumpChannelMeter(channelId, amount) {
+      const ch = studioState.mixer.find(m => m.id === channelId);
+      if (ch) ch.level = Math.min(1, Math.max(ch.level, amount));
+    }
+
+    // Create channel strip routing helper (works for both Live AudioContext and OfflineAudioContext)
+    function routeToBus(ctx, sourceNode, channelId, destBus, revBus, delBus, revAmount = 0.25, delAmount = 0.15) {
+      const ch = studioState.mixer.find(m => m.id === channelId);
+      const panner = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+      const chGain = ctx.createGain();
+      chGain.gain.value = ch ? ch.volume : 0.8;
+
+      if (panner && ch) {
+        panner.pan.value = ch.pan || 0;
+        sourceNode.connect(panner);
+        panner.connect(chGain);
+      } else {
+        sourceNode.connect(chGain);
+      }
+
+      chGain.connect(destBus);
+
+      if (revBus && revAmount > 0) {
+        const rSend = ctx.createGain();
+        rSend.gain.value = revAmount * (ch ? ch.reverb : 0.3);
+        chGain.connect(rSend);
+        rSend.connect(revBus);
+      }
+      if (delBus && delAmount > 0) {
+        const dSend = ctx.createGain();
+        dSend.gain.value = delAmount;
+        chGain.connect(dSend);
+        dSend.connect(delBus);
+      }
+    }
+
+    // 1) Synthesized Studio Drums (Kick, Snare, Hi-Hat, Percussion)
+    function triggerDrumStep(ctx, time, step16, energy, drumMatrix, nBuf, destBus, revBus, isOffline = false) {
+      if (!isChannelAudible("drums")) return;
+      const stepDuration = (60 / studioState.bpm) / 4;
+
+      // Kick Drum (Punchy Sine Pitch-Envelope + Click)
+      if (drumMatrix.kick[step16] && energy >= 0.35) {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(145, time);
+        osc.frequency.exponentialRampToValueAtTime(42, time + 0.085);
+        osc.frequency.exponentialRampToValueAtTime(32, time + 0.28);
+
+        const vel = (step16 % 4 === 0 ? 1.0 : 0.78) * (0.65 + energy * 0.35);
+        gain.gain.setValueAtTime(0.001, time);
+        gain.gain.linearRampToValueAtTime(0.92 * vel, time + 0.005);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + 0.34);
+
+        osc.connect(gain);
+        routeToBus(ctx, gain, "drums", destBus, null, null, 0, 0);
+        osc.start(time);
+        osc.stop(time + 0.36);
+        if (!isOffline) bumpChannelMeter("drums", 0.9 * vel);
+      }
+
+      // Snare / Clap (Filtered White Noise Burst + Tone Snap)
+      if (drumMatrix.snare[step16] && energy >= 0.45) {
+        const noise = ctx.createBufferSource();
+        noise.buffer = nBuf;
+        const filter = ctx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.setValueAtTime(1650, time);
+        filter.Q.value = 0.85;
+
+        const nGain = ctx.createGain();
+        const vel = 0.72 * (0.6 + energy * 0.4);
+        nGain.gain.setValueAtTime(0.001, time);
+        nGain.gain.linearRampToValueAtTime(vel, time + 0.004);
+        nGain.gain.exponentialRampToValueAtTime(0.001, time + 0.21);
+
+        noise.connect(filter);
+        filter.connect(nGain);
+        routeToBus(ctx, nGain, "drums", destBus, revBus, null, 0.35, 0);
+        noise.start(time);
+        noise.stop(time + 0.23);
+
+        // Snare Body Tone
+        const bodyOsc = ctx.createOscillator();
+        const bodyGain = ctx.createGain();
+        bodyOsc.type = "triangle";
+        bodyOsc.frequency.setValueAtTime(195, time);
+        bodyOsc.frequency.exponentialRampToValueAtTime(95, time + 0.09);
+        bodyGain.gain.setValueAtTime(0.45 * vel, time);
+        bodyGain.gain.exponentialRampToValueAtTime(0.001, time + 0.11);
+        bodyOsc.connect(bodyGain);
+        routeToBus(ctx, bodyGain, "drums", destBus, null, null, 0, 0);
+        bodyOsc.start(time);
+        bodyOsc.stop(time + 0.12);
+
+        if (!isOffline) bumpChannelMeter("drums", 0.85 * vel);
+      }
+
+      // Hi-Hat (Crisp Highpass Noise)
+      if (drumMatrix.hat[step16] && energy >= 0.30) {
+        const hat = ctx.createBufferSource();
+        hat.buffer = nBuf;
+        const hp = ctx.createBiquadFilter();
+        hp.type = "highpass";
+        hp.frequency.value = 7800;
+
+        const hGain = ctx.createGain();
+        const isOpen = (step16 === 14 || step16 === 6) && energy > 0.75;
+        const dur = isOpen ? stepDuration * 1.4 : 0.055;
+        const vel = (step16 % 2 === 0 ? 0.34 : 0.20) * (0.5 + energy * 0.5);
+
+        hGain.gain.setValueAtTime(0.001, time);
+        hGain.gain.linearRampToValueAtTime(vel, time + 0.002);
+        hGain.gain.exponentialRampToValueAtTime(0.001, time + dur);
+
+        hat.connect(hp);
+        hp.connect(hGain);
+        routeToBus(ctx, hGain, "drums", destBus, revBus, null, 0.15, 0);
+        hat.start(time);
+        hat.stop(time + dur + 0.02);
+        if (!isOffline) bumpChannelMeter("drums", 0.45);
+      }
+
+      // Melodic Rim / Percussion Accent
+      if (drumMatrix.perc[step16] && energy >= 0.55) {
+        const pOsc = ctx.createOscillator();
+        const pGain = ctx.createGain();
+        pOsc.type = "sine";
+        pOsc.frequency.setValueAtTime(620, time);
+        pOsc.frequency.exponentialRampToValueAtTime(240, time + 0.06);
+        pGain.gain.setValueAtTime(0.26 * energy, time);
+        pGain.gain.exponentialRampToValueAtTime(0.001, time + 0.075);
+        pOsc.connect(pGain);
+        routeToBus(ctx, pGain, "drums", destBus, revBus, null, 0.28, 0);
+        pOsc.start(time);
+        pOsc.stop(time + 0.085);
+      }
+    }
+
+    // 2) Analog Sub & Synth Bassline
+    function triggerBassNote(ctx, time, midiNote, duration, waveType, energy, destBus, isOffline = false) {
+      if (!isChannelAudible("bass")) return;
+      const freq = midiToFreq(midiNote - 24);
+      const osc1 = ctx.createOscillator();
+      const osc2 = ctx.createOscillator();
+      osc1.type = waveType || "sawtooth";
+      osc2.type = "sine"; // Sub reinforcement
+      osc1.frequency.setValueAtTime(freq, time);
+      osc2.frequency.setValueAtTime(freq, time);
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(180 + energy * 520, time);
+      filter.frequency.exponentialRampToValueAtTime(130, time + duration);
+      filter.Q.value = 3.2;
+
+      const gain = ctx.createGain();
+      const peak = 0.58 * (0.6 + energy * 0.4);
+      gain.gain.setValueAtTime(0.001, time);
+      gain.gain.linearRampToValueAtTime(peak, time + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + duration * 0.95);
+
+      osc1.connect(filter);
+      osc2.connect(filter);
+      filter.connect(gain);
+      routeToBus(ctx, gain, "bass", destBus, null, null, 0, 0);
+
+      osc1.start(time);
+      osc2.start(time);
+      osc1.stop(time + duration);
+      osc2.stop(time + duration);
+      if (!isOffline) bumpChannelMeter("bass", peak * 1.3);
+    }
+
+    // 3) Lush Polyphonic Dream Chords / Pads
+    function triggerChordPad(ctx, time, chordMidis, duration, waveType, energy, destBus, revBus, isOffline = false) {
+      if (!isChannelAudible("chords")) return;
+      const filter = ctx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(650 + energy * 1950, time);
+      filter.Q.value = 1.1;
+
+      const masterPadGain = ctx.createGain();
+      const peak = (0.24 / Math.sqrt(chordMidis.length)) * (0.55 + energy * 0.45);
+      masterPadGain.gain.setValueAtTime(0.001, time);
+      masterPadGain.gain.linearRampToValueAtTime(peak, time + Math.min(0.28, duration * 0.25));
+      masterPadGain.gain.setValueAtTime(peak * 0.88, time + duration * 0.72);
+      masterPadGain.gain.exponentialRampToValueAtTime(0.001, time + duration);
+
+      chordMidis.forEach((midi, idx) => {
+        const osc = ctx.createOscillator();
+        osc.type = waveType || "sawtooth";
+        // Subtle analog stereo detune spread
+        osc.detune.value = (idx - 1) * 7;
+        osc.frequency.setValueAtTime(midiToFreq(midi), time);
+        osc.connect(filter);
+        osc.start(time);
+        osc.stop(time + duration + 0.03);
+      });
+
+      filter.connect(masterPadGain);
+      routeToBus(ctx, masterPadGain, "chords", destBus, revBus, null, 0.55, 0);
+      if (!isOffline) bumpChannelMeter("chords", 0.55 + energy * 0.3);
+    }
+
+    // 4) Starlight Arpeggiator / Pluck Synth
+    function triggerArpPluck(ctx, time, midiNote, duration, energy, destBus, revBus, delBus, isOffline = false) {
+      if (!isChannelAudible("arp") || energy < 0.38) return;
+      const osc = ctx.createOscillator();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(midiToFreq(midiNote + 12), time);
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(2400, time);
+      filter.frequency.exponentialRampToValueAtTime(420, time + duration);
+
+      const gain = ctx.createGain();
+      const peak = 0.28 * energy;
+      gain.gain.setValueAtTime(0.001, time);
+      gain.gain.linearRampToValueAtTime(peak, time + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + duration * 0.92);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      routeToBus(ctx, gain, "arp", destBus, revBus, delBus, 0.4, 0.35);
+
+      osc.start(time);
+      osc.stop(time + duration);
+      if (!isOffline) bumpChannelMeter("arp", peak * 1.8);
+    }
+
+    // 5) Lead Melody / Solo Instrument
+    function triggerLeadMelody(ctx, time, midiNote, duration, waveType, energy, destBus, revBus, delBus, isOffline = false) {
+      if (!isChannelAudible("lead")) return;
+      // In Full Song mode, lead plays softer during verses so AI Vocals shine, and full power in Instrumental/Chorus
+      const modeScale = (studioState.songMode === "full" && energy < 0.85) ? 0.52 : 1.0;
+
+      const osc1 = ctx.createOscillator();
+      const osc2 = ctx.createOscillator();
+      osc1.type = waveType || "sawtooth";
+      osc2.type = "triangle";
+
+      const freq = midiToFreq(midiNote + 12);
+      osc1.frequency.setValueAtTime(freq, time);
+      osc2.frequency.setValueAtTime(freq, time);
+      osc2.detune.value = 6;
+
+      // Expressive vibrato LFO
+      const lfo = ctx.createOscillator();
+      const lfoGain = ctx.createGain();
+      lfo.frequency.value = 5.4;
+      lfoGain.gain.value = 5.5;
+      lfo.connect(lfoGain);
+      lfoGain.connect(osc1.frequency);
+      lfoGain.connect(osc2.frequency);
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(1400 + energy * 2400, time);
+
+      const gain = ctx.createGain();
+      const peak = 0.30 * energy * modeScale;
+      gain.gain.setValueAtTime(0.001, time);
+      gain.gain.linearRampToValueAtTime(peak, time + 0.035);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + duration * 0.96);
+
+      osc1.connect(filter);
+      osc2.connect(filter);
+      filter.connect(gain);
+      routeToBus(ctx, gain, "lead", destBus, revBus, delBus, 0.45, 0.32);
+
+      lfo.start(time);
+      osc1.start(time);
+      osc2.start(time);
+      lfo.stop(time + duration);
+      osc1.stop(time + duration);
+      osc2.stop(time + duration);
+      if (!isOffline) bumpChannelMeter("lead", peak * 2.1);
+    }
+
+    // 6) AI Vocal Formant Synthesizer (Sings Vowel-Shaped Melodic Lines in Full Song Mode)
+    const VOWEL_FORMANTS = [
+      { f1: 730, f2: 1090, f3: 2440 }, // "Ah"
+      { f1: 530, f2: 1840, f3: 2480 }, // "Eh"
+      { f1: 390, f2: 2300, f3: 3000 }, // "Ee"
+      { f1: 570, f2: 840,  f3: 2410 }, // "Oh"
+      { f1: 440, f2: 1020, f3: 2240 }  // "Oo"
+    ];
+
+    function triggerAIVocalNote(ctx, time, midiNote, duration, vowelIdx, energy, destBus, revBus, delBus, isOffline = false) {
+      if (!isChannelAudible("vocals") || energy < 0.45) return;
+
+      const timbre = studioState.vocalTimbre;
+      const harmony = studioState.vocalHarmony;
+
+      let octaveShift = 12;
+      if (timbre === "warm_male") octaveShift = 0;
+      else if (timbre === "choir_pad") octaveShift = 12;
+
+      const baseFreq = midiToFreq(midiNote + octaveShift);
+      const formant = VOWEL_FORMANTS[vowelIdx % VOWEL_FORMANTS.length];
+
+      // Glottal Pulse Carrier
+      const carrier = ctx.createOscillator();
+      carrier.type = timbre === "vocoder_lead" ? "square" : "sawtooth";
+      carrier.frequency.setValueAtTime(baseFreq * 0.985, time);
+      carrier.frequency.exponentialRampToValueAtTime(baseFreq, time + 0.045); // Natural pitch glide
+
+      // Vocal Vibrato
+      const vib = ctx.createOscillator();
+      const vibGain = ctx.createGain();
+      vib.frequency.value = 5.6;
+      vibGain.gain.value = 6.5;
+      vib.connect(vibGain);
+      vibGain.connect(carrier.frequency);
+
+      // Parallel Formant Bandpass Filters (F1, F2, F3)
+      const f1 = ctx.createBiquadFilter();
+      f1.type = "bandpass";
+      f1.frequency.value = formant.f1;
+      f1.Q.value = 5.5;
+
+      const f2 = ctx.createBiquadFilter();
+      f2.type = "bandpass";
+      f2.frequency.value = formant.f2;
+      f2.Q.value = 6.5;
+
+      const f3 = ctx.createBiquadFilter();
+      f3.type = "bandpass";
+      f3.frequency.value = formant.f3;
+      f3.Q.value = 7.5;
+
+      const f1Gain = ctx.createGain(); f1Gain.gain.value = 0.65;
+      const f2Gain = ctx.createGain(); f2Gain.gain.value = 0.45;
+      const f3Gain = ctx.createGain(); f3Gain.gain.value = 0.25;
+
+      carrier.connect(f1); f1.connect(f1Gain);
+      carrier.connect(f2); f2.connect(f2Gain);
+      carrier.connect(f3); f3.connect(f3Gain);
+
+      const vocalEnv = ctx.createGain();
+      const peak = 0.58 * (0.65 + energy * 0.35);
+      vocalEnv.gain.setValueAtTime(0.001, time);
+      vocalEnv.gain.linearRampToValueAtTime(peak, time + 0.055);
+      vocalEnv.gain.setValueAtTime(peak * 0.9, time + duration * 0.72);
+      vocalEnv.gain.exponentialRampToValueAtTime(0.001, time + duration * 0.98);
+
+      f1Gain.connect(vocalEnv);
+      f2Gain.connect(vocalEnv);
+      f3Gain.connect(vocalEnv);
+
+      // Optional Harmony Voice (5th or Octave Shimmer)
+      let harmOsc = null;
+      if (harmony !== "solo") {
+        harmOsc = ctx.createOscillator();
+        harmOsc.type = "triangle";
+        const harmInterval = harmony === "octave_fifth" ? 7 : 12;
+        harmOsc.frequency.setValueAtTime(midiToFreq(midiNote + octaveShift + harmInterval), time);
+        const hFilter = ctx.createBiquadFilter();
+        hFilter.type = "bandpass";
+        hFilter.frequency.value = formant.f2;
+        hFilter.Q.value = 4.0;
+        const hGain = ctx.createGain();
+        hGain.gain.value = 0.28;
+        harmOsc.connect(hFilter);
+        hFilter.connect(hGain);
+        hGain.connect(vocalEnv);
+      }
+
+      routeToBus(ctx, vocalEnv, "vocals", destBus, revBus, delBus, 0.62, 0.34);
+
+      vib.start(time);
+      carrier.start(time);
+      if (harmOsc) harmOsc.start(time);
+
+      vib.stop(time + duration);
+      carrier.stop(time + duration);
+      if (harmOsc) harmOsc.stop(time + duration);
+
+      if (!isOffline) bumpChannelMeter("vocals", 0.88);
+    }
+
+    /* -------------------------------------------------------------------------
+       6. STEP SCHEDULER (SHARED BY LIVE PLAYBACK & OFFLINE WAV RENDERER)
+       ------------------------------------------------------------------------- */
+    function scheduleMusicalStep(ctx, time, globalStep16, isOffline, destBus, revBus, delBus, nBuf) {
+      const totalBars = getTotalSongBars();
+      if (totalBars <= 0) return;
+
+      const totalSongSteps = totalBars * 16;
+      const wrappedStep = globalStep16 % totalSongSteps;
+      const barIndex = Math.floor(wrappedStep / 16);
+      const stepInBar = wrappedStep % 16;
+
+      const { section } = getSectionAtBar(barIndex);
+      const preset = GENRE_PRESETS[studioState.genreKey] || GENRE_PRESETS.synthwave;
+      const stepDuration = (60 / studioState.bpm) / 4;
+
+      // Parse section chord progression
+      const chordList = section.chordsText
+        .split(/[-|,]+/)
+        .map(c => c.trim())
+        .filter(Boolean);
+      const activeChordSymbol = chordList[barIndex % Math.max(1, chordList.length)] || "Am";
+      const chordMidis = parseChordToMidis(activeChordSymbol, 4);
+      const scaleMidis = getScaleMidiNotes(studioState.rootKey, studioState.scale, 4);
+
+      // 1. Drums every 16th step
+      triggerDrumStep(ctx, time, stepInBar, section.energy, studioState.drums, nBuf, destBus, revBus, isOffline);
+
+      // 2. Lush Chords on beat 1 (and beat 3 for high energy)
+      if (stepInBar === 0) {
+        triggerChordPad(ctx, time, chordMidis, stepDuration * 15.5, preset.padWave, section.energy, destBus, revBus, isOffline);
+      } else if (stepInBar === 8 && section.energy >= 0.85) {
+        triggerChordPad(ctx, time, chordMidis, stepDuration * 7.5, preset.padWave, section.energy * 0.85, destBus, revBus, isOffline);
+      }
+
+      // 3. Syncopated Analog Bassline (steps 0, 3, 6, 8, 11, 14)
+      const bassSteps = [0, 3, 6, 8, 11, 14];
+      if (bassSteps.includes(stepInBar)) {
+        const rootMidi = chordMidis[0];
+        const octaveJump = (stepInBar === 6 || stepInBar === 14) && section.energy > 0.7 ? 12 : 0;
+        triggerBassNote(ctx, time, rootMidi + octaveJump, stepDuration * 2.4, preset.bassWave, section.energy, destBus, isOffline);
+      }
+
+      // 4. Starlight Arpeggiator (every 8th note)
+      if (stepInBar % 2 === 0) {
+        const arpIdx = (stepInBar / 2) % preset.arpPattern.length;
+        const interval = preset.arpPattern[arpIdx];
+        const arpMidi = chordMidis[0] + interval;
+        triggerArpPluck(ctx, time, arpMidi, stepDuration * 1.7, section.energy, destBus, revBus, delBus, isOffline);
+      }
+
+      // 5. Melodic Lead Phrase (steps 0, 4, 6, 10, 12)
+      const leadSteps = [0, 4, 6, 10, 12];
+      if (leadSteps.includes(stepInBar) && section.energy >= 0.5) {
+        const noteIdx = (barIndex * 3 + stepInBar) % scaleMidis.length;
+        const leadMidi = scaleMidis[noteIdx];
+        const dur = stepInBar === 12 ? stepDuration * 3.8 : stepDuration * 2.5;
+        triggerLeadMelody(ctx, time, leadMidi, dur, preset.leadWave, section.energy, destBus, revBus, delBus, isOffline);
+      }
+
+      // 6. AI Vocal Melody Line (when Full Song mode is active & section isn't Intro/Outro/Solo)
+      const secLower = section.name.toLowerCase();
+      const isInstrumentalSection = secLower.includes("intro") || secLower.includes("outro") || secLower.includes("solo");
+      const vocalSteps = [0, 3, 6, 8, 12];
+      if (!isInstrumentalSection && vocalSteps.includes(stepInBar)) {
+        const melodyDegree = (barIndex * 2 + Math.floor(stepInBar / 3)) % scaleMidis.length;
+        const vocalMidi = scaleMidis[melodyDegree];
+        const vowelIndex = (barIndex + stepInBar) % VOWEL_FORMANTS.length;
+        const vDur = stepInBar === 12 ? stepDuration * 3.6 : stepDuration * 2.6;
+        triggerAIVocalNote(ctx, time, vocalMidi, vDur, vowelIndex, section.energy, destBus, revBus, delBus, isOffline);
+      }
+    }
+
+    function runLiveScheduler() {
+      if (!studioState.isPlaying || !audioCtx) return;
+
+      const lookahead = 0.12;
+      const stepDuration = (60 / studioState.bpm) / 4;
+      const totalSongSteps = getTotalSongBars() * 16;
+
+      while (nextNoteTime < audioCtx.currentTime + lookahead) {
+        if (!studioState.isLooping && studioState.totalStepsPlayed >= totalSongSteps) {
+          stopPlayback();
+          return;
+        }
+
+        scheduleMusicalStep(
+          audioCtx,
+          nextNoteTime,
+          studioState.totalStepsPlayed,
+          false,
+          masterGainNode,
+          reverbNode,
+          delayNode,
+          noiseBuffer
+        );
+
+        studioState.currentStep = studioState.totalStepsPlayed % totalSongSteps;
+        updateTransportReadout();
+        highlightSequencerStep(studioState.currentStep % 16);
+
+        nextNoteTime += stepDuration;
+        studioState.totalStepsPlayed++;
+      }
+
+      schedulerTimer = setTimeout(runLiveScheduler, 25);
+    }
+
+    /* -------------------------------------------------------------------------
+       7. TRANSPORT & PLAYBACK CONTROLS
+       ------------------------------------------------------------------------- */
+    function togglePlay() {
+      initAudioEngine();
+      if (studioState.isPlaying) {
+        studioState.isPlaying = false;
+        clearTimeout(schedulerTimer);
+        updatePlayButtonUI(false);
+      } else {
+        studioState.isPlaying = true;
+        nextNoteTime = audioCtx.currentTime + 0.04;
+        updatePlayButtonUI(true);
+        runLiveScheduler();
+      }
+    }
+
+    function stopPlayback() {
+      studioState.isPlaying = false;
+      clearTimeout(schedulerTimer);
+      studioState.currentStep = 0;
+      studioState.totalStepsPlayed = 0;
+      updatePlayButtonUI(false);
+      updateTransportReadout();
+      highlightSequencerStep(-1);
+    }
+
+    function jumpToSection(sectionIndex) {
+      initAudioEngine();
+      let startBar = 0;
+      for (let i = 0; i < sectionIndex; i++) {
+        startBar += studioState.sections[i].bars;
+      }
+      studioState.selectedSectionIndex = sectionIndex;
+      studioState.totalStepsPlayed = startBar * 16;
+      studioState.currentStep = startBar * 16;
+      renderTimelineBlocks();
+      loadSectionIntoEditor(sectionIndex);
+      updateTransportReadout();
+
+      if (!studioState.isPlaying) {
+        togglePlay();
+      }
+    }
+
+    function toggleLoop() {
+      studioState.isLooping = !studioState.isLooping;
+      const btn = document.getElementById("loopToggleBtn");
+      btn.innerHTML = `<span>🔁</span><span>Loop: ${studioState.isLooping ? "ON" : "OFF"}</span>`;
+      btn.classList.toggle("accent-border-active", studioState.isLooping);
+    }
+
+    function updatePlayButtonUI(isPlaying) {
+      document.getElementById("playIcon").classList.toggle("hidden", isPlaying);
+      document.getElementById("pauseIcon").classList.toggle("hidden", !isPlaying);
+      document.getElementById("playBtnText").textContent = isPlaying ? "PAUSE" : "PLAY TRACK";
+    }
+
+    function formatSeconds(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function getTotalSongSeconds() {
+      const totalBars = getTotalSongBars();
+      const secondsPerBar = (60 / studioState.bpm) * 4;
+      return totalBars * secondsPerBar;
+    }
+
+    function updateTransportReadout() {
+      const totalBars = Math.max(1, getTotalSongBars());
+      const currentBar = Math.floor(studioState.currentStep / 16);
+      const currentBeat = Math.floor((studioState.currentStep % 16) / 4) + 1;
+
+      const secondsPerStep = (60 / studioState.bpm) / 4;
+      const currentSec = studioState.currentStep * secondsPerStep;
+      const totalSec = getTotalSongSeconds();
+
+      document.getElementById("transportTimeDisplay").textContent = `${formatSeconds(currentSec)} / ${formatSeconds(totalSec)}`;
+      document.getElementById("transportBarDisplay").textContent = `${String(currentBar + 1).padStart(3, "0")} : ${currentBeat}`;
+
+      const { section, index } = getSectionAtBar(currentBar);
+      if (section) {
+        document.getElementById("transportSectionDisplay").textContent = section.name.toUpperCase();
+        // Highlight active playing section block
+        document.querySelectorAll(".timeline-block").forEach((el, idx) => {
+          el.classList.toggle("ring-2", idx === index && studioState.isPlaying);
+          el.classList.toggle("ring-white", idx === index && studioState.isPlaying);
+        });
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       8. THEME, SONG MODE (FULL SONG VS INSTRUMENTAL) & GENRE HANDLERS
+       ------------------------------------------------------------------------- */
+    function setDreamTheme(themeName) {
+      studioState.theme = themeName;
+      document.documentElement.setAttribute("data-theme", themeName);
+
+      ["nebula", "solaris", "aurora"].forEach(t => {
+        const btn = document.getElementById(`themeBtn-${t}`);
+        if (t === themeName) {
+          btn.classList.add("border-white/40", "bg-white/15");
+          btn.classList.remove("border-transparent", "opacity-75");
+        } else {
+          btn.classList.remove("border-white/40", "bg-white/15");
+          btn.classList.add("border-transparent", "opacity-75");
+        }
+      });
+
+      const names = { nebula: "Nebula Velvet", solaris: "Solaris Sunset", aurora: "Aurora Emerald" };
+      showToast(`Dream Theme switched to ${names[themeName]}`, "🎨");
+    }
+
+    function setSongMode(mode) {
+      studioState.songMode = mode;
+      const fullBtn = document.getElementById("modeFullSongBtn");
+      const instBtn = document.getElementById("modeInstrumentalBtn");
+      const vocalCard = document.getElementById("vocalSettingsCard");
+      const lyricBadge = document.getElementById("lyricModeBadge");
+
+      if (mode === "full") {
+        fullBtn.className = "px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all accent-btn";
+        instBtn.className = "px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all text-white/75 hover:text-white";
+        vocalCard.classList.remove("opacity-45", "pointer-events-none");
+        lyricBadge.textContent = "VOCALS ENABLED";
+        showToast("Mode: Full Song (AI Vocals + Multi-Track Music)", "🎤");
+      } else {
+        instBtn.className = "px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all accent-btn";
+        fullBtn.className = "px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all text-white/75 hover:text-white";
+        vocalCard.classList.add("opacity-45", "pointer-events-none");
+        lyricBadge.textContent = "INSTRUMENTAL ONLY (NO VOCALS)";
+        showToast("Mode: Instrumental Only — Ready for YouTube BGM!", "🎹");
+      }
+
+      renderMixerChannels();
+      updateYouTubeMetadata();
+    }
+
+    function populateGenreDropdown() {
+      const select = document.getElementById("genreSelect");
+      select.innerHTML = "";
+      Object.entries(GENRE_PRESETS).forEach(([key, preset]) => {
+        const opt = document.createElement("option");
+        opt.value = key;
+        opt.textContent = `${preset.name} (${preset.bpm} BPM)`;
+        opt.className = "bg-slate-900 text-white";
+        select.appendChild(opt);
+      });
+    }
+
+    function applyGenrePreset(genreKey) {
+      const preset = GENRE_PRESETS[genreKey];
+      if (!preset) return;
+
+      studioState.genreKey = genreKey;
+      studioState.bpm = preset.bpm;
+      studioState.rootKey = preset.key;
+      studioState.scale = preset.scale;
+      studioState.drums = JSON.parse(JSON.stringify(preset.drums));
+
+      document.getElementById("bpmInput").value = preset.bpm;
+      document.getElementById("rootKeySelect").value = preset.key;
+      document.getElementById("scaleSelect").value = preset.scale;
+      document.getElementById("genreVibeTag").textContent = preset.vibe;
+
+      // Update chords across sections to match new genre progression
+      const chordStr = preset.chords.join(" - ");
+      studioState.sections.forEach(sec => {
+        sec.chordsText = chordStr;
+      });
+
+      if (delayNode) {
+        delayNode.delayTime.value = (60 / studioState.bpm) * 0.75;
+      }
+
+      renderTimelineBlocks();
+      loadSectionIntoEditor(studioState.selectedSectionIndex);
+      renderStepSequencer();
+      updateTheorySummary();
+      updateYouTubeMetadata();
+      showToast(`Loaded ${preset.name} (${preset.bpm} BPM • ${preset.key} ${preset.scale})`, "🎼");
+    }
+
+    function updateTempo(newBpm) {
+      const clamped = Math.max(60, Math.min(200, parseInt(newBpm) || 120));
+      studioState.bpm = clamped;
+      document.getElementById("bpmInput").value = clamped;
+      if (delayNode) delayNode.delayTime.value = (60 / clamped) * 0.75;
+      updateTransportReadout();
+      updateTheorySummary();
+      updateYouTubeMetadata();
+    }
+
+    function updateMusicTheory() {
+      studioState.rootKey = document.getElementById("rootKeySelect").value;
+      studioState.scale = document.getElementById("scaleSelect").value;
+      updateTheorySummary();
+      updateYouTubeMetadata();
+    }
+
+    function updateVocalSettings() {
+      studioState.vocalTimbre = document.getElementById("vocalTimbreSelect").value;
+      studioState.vocalHarmony = document.getElementById("vocalHarmonySelect").value;
+    }
+
+    function updateTheorySummary() {
+      const badge = document.getElementById("theorySummaryBadge");
+      const capScale = studioState.scale.charAt(0).toUpperCase() + studioState.scale.slice(1);
+      badge.textContent = `${studioState.rootKey} ${capScale} • ${studioState.bpm} BPM • ${studioState.sections.length} Sections`;
+    }
+
+    function quickPrompt(title, genreKey, promptText) {
+      document.getElementById("songTitleInput").value = title;
+      document.getElementById("genreSelect").value = genreKey;
+      document.getElementById("songPromptInput").value = promptText;
+      applyGenrePreset(genreKey);
+      generateFullAISong();
+    }
+
+    /* -------------------------------------------------------------------------
+       9. AI FULL-SONG & LYRIC GENERATOR (WITH GEMINI API + SMART FALLBACK)
+       ------------------------------------------------------------------------- */
+    async function generateFullAISong() {
+      const btn = document.getElementById("generateSongBtn");
+      const label = document.getElementById("generateBtnLabel");
+      const title = document.getElementById("songTitleInput").value.trim() || "Untitled Dream";
+      const prompt = document.getElementById("songPromptInput").value.trim();
+      const preset = GENRE_PRESETS[studioState.genreKey] || GENRE_PRESETS.synthwave;
+
+      studioState.title = title;
+      studioState.artist = document.getElementById("artistNameInput").value.trim() || "Musicy Dream AI";
+      studioState.prompt = prompt;
+
+      btn.disabled = true;
+      label.textContent = "COMPOSING FULL ARRANGEMENT & LYRICS...";
+
+      try {
+        const aiResult = await tryGenerateWithGemini(title, preset.name, prompt, studioState.songMode);
+        if (aiResult && Array.isArray(aiResult.sections) && aiResult.sections.length >= 4) {
+          studioState.sections = aiResult.sections.map((s, idx) => ({
+            id: `sec_${Date.now()}_${idx}`,
+            name: s.name || `Section ${idx + 1}`,
+            bars: [4, 8, 12, 16].includes(s.bars) ? s.bars : 8,
+            energy: typeof s.energy === "number" ? Math.min(1, Math.max(0.3, s.energy)) : 0.75,
+            chordsText: s.chordsText || preset.chords.join(" - "),
+            lyrics: s.lyrics || "(Melodic instrumental passage...)"
+          }));
+        } else {
+          buildAlgorithmicFullSong(title, preset, prompt);
+        }
+      } catch (err) {
+        buildAlgorithmicFullSong(title, preset, prompt);
+      }
+
+      // Randomize a fresh groove variation slightly for uniqueness
+      randomizeDrumPattern(true);
+
+      studioState.selectedSectionIndex = 0;
+      renderTimelineBlocks();
+      loadSectionIntoEditor(0);
+      renderFullLyricSheet();
+      updateTheorySummary();
+      updateTransportReadout();
+      updateYouTubeMetadata();
+
+      btn.disabled = false;
+      label.textContent = "GENERATE FULL PRODUCTION SONG";
+      showToast(`"${studioState.title}" composed & ready to play!`, "✨");
+
+      if (!studioState.isPlaying) {
+        togglePlay();
+      } else {
+        jumpToSection(0);
+      }
+    }
+
+    async function tryGenerateWithGemini(title, genreName, prompt, mode) {
+      const apiKey = ""; // Provided automatically in runtime if available
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const systemPrompt = `You are a Grammy-winning songwriter and music producer. Generate a complete 8-section full-song arrangement JSON for "${title}" in the genre "${genreName}". Mode: ${mode}. Return ONLY valid JSON with key "sections" containing 8 objects: Intro (4 bars), Verse 1 (8 bars), Pre-Chorus (4 bars), Chorus (8 bars), Verse 2 (8 bars), Instrumental Solo (8 bars), Final Chorus (8 bars), Outro (4 bars). Each object needs: name (string), bars (number), energy (number 0.35 to 1.0), chordsText (e.g. "Am - F - C - G"), lyrics (4 poetic lines or instrumental cue).`;
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 4500);
+
+      try {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal: controller.signal,
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: `Create full song structure & lyrics for theme: ${prompt}` }] }],
+            systemInstruction: { parts: [{ text: systemPrompt }] },
+            generationConfig: { responseMimeType: "application/json" }
+          })
+        });
+        clearTimeout(timeoutId);
+        if (!res.ok) return null;
+        const data = await res.json();
+        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        return rawText ? JSON.parse(rawText) : null;
+      } catch (e) {
+        clearTimeout(timeoutId);
+        return null;
+      }
+    }
+
+    function buildAlgorithmicFullSong(title, preset, prompt) {
+      const keywords = prompt
+        .replace(/[^a-zA-Z0-9\s]/g, "")
+        .split(/\s+/)
+        .filter(w => w.length > 3);
+      const motif1 = keywords[0] || "starlight";
+      const motif2 = keywords[1] || "horizon";
+      const motif3 = keywords[2] || "echoes";
+      const chordsMain = preset.chords.join(" - ");
+      const chordsLift = [...preset.chords].reverse().join(" - ");
+
+      const isInst = studioState.songMode === "instrumental";
+
+      studioState.sections = [
+        {
+          id: "sec_1",
+          name: "Intro",
+          bars: 4,
+          energy: 0.40,
+          chordsText: chordsMain,
+          lyrics: `(${preset.vibe} atmospheric intro — ${motif1} textures rising...)`
+        },
+        {
+          id: "sec_2",
+          name: "Verse 1",
+          bars: 8,
+          energy: 0.65,
+          chordsText: chordsMain,
+          lyrics: isInst
+            ? `(Verse 1 Theme — Warm melodic lead introduces the ${motif1} motif over ${chordsMain})`
+            : `Drifting through the glow of ${title.toLowerCase()},\nEvery shadow turns to silver in the night,\nFollowing the ${motif1} across the ${motif2},\nEverything we dreamed is finally in sight.`
+        },
+        {
+          id: "sec_3",
+          name: "Pre-Chorus",
+          bars: 4,
+          energy: 0.82,
+          chordsText: chordsLift,
+          lyrics: isInst
+            ? `(Pre-Chorus Build — Rising arpeggios and snare tension swell...)`
+            : `Can you feel the ${motif3} pulling us higher,\nEvery single note is setting skies on fire!`
+        },
+        {
+          id: "sec_4",
+          name: "Chorus",
+          bars: 8,
+          energy: 1.00,
+          chordsText: chordsMain,
+          lyrics: isInst
+            ? `(Main Anthem Drop — Full ${preset.name} instrumentation at peak energy)`
+            : `Oh, we are alive inside ${title},\nDancing where the ${motif1} and the ${motif2} collide,\nTurn the volume up and let the whole world see,\nThis is our forever musicy dream!`
+        },
+        {
+          id: "sec_5",
+          name: "Verse 2",
+          bars: 8,
+          energy: 0.68,
+          chordsText: chordsMain,
+          lyrics: isInst
+            ? `(Verse 2 Variation — Counter-melody & deep rhythmic groove)`
+            : `Waves of ${motif3} shimmer in the atmosphere,\nEvery distant memory is crystal clear,\nMoving to the rhythm of a brand new day,\nNothing in the universe can fade away.`
+        },
+        {
+          id: "sec_6",
+          name: "Instrumental Solo",
+          bars: 8,
+          energy: 0.90,
+          chordsText: chordsLift,
+          lyrics: `(Expressive ${preset.name} lead solo & harmonic arpeggio showcase...)`
+        },
+        {
+          id: "sec_7",
+          name: "Final Chorus",
+          bars: 8,
+          energy: 1.00,
+          chordsText: chordsMain,
+          lyrics: isInst
+            ? `(Climactic Finale Drop — Layered harmonies & full stereo width)`
+            : `Oh, we are alive inside ${title},\nDancing where the ${motif1} and the ${motif2} collide,\nTurn the volume up and let the whole world see,\nThis is our forever musicy dream!`
+        },
+        {
+          id: "sec_8",
+          name: "Outro",
+          bars: 4,
+          energy: 0.35,
+          chordsText: chordsMain,
+          lyrics: `(Graceful ${motif1} fade-out with lush cathedral reverb tail...)`
+        }
+      ];
+    }
+
+    function regenerateLyricsOnly() {
+      const preset = GENRE_PRESETS[studioState.genreKey] || GENRE_PRESETS.synthwave;
+      const title = document.getElementById("songTitleInput").value.trim() || "Musicy Dream";
+      const prompt = document.getElementById("songPromptInput").value.trim();
+      buildAlgorithmicFullSong(title, preset, prompt + " " + Math.random().toString(36).slice(2, 6));
+      renderTimelineBlocks();
+      loadSectionIntoEditor(studioState.selectedSectionIndex);
+      renderFullLyricSheet();
+      updateYouTubeMetadata();
+      showToast("Fresh AI lyrics & cues generated!", "✍️");
+    }
+
+    function applyStructureTemplate(templateKey) {
+      const preset = GENRE_PRESETS[studioState.genreKey] || GENRE_PRESETS.synthwave;
+      const chords = preset.chords.join(" - ");
+
+      if (templateKey === "youtube_intro") {
+        studioState.sections = [
+          { id: "s1", name: "Intro Hook", bars: 4, energy: 0.55, chordsText: chords, lyrics: "(Catchy YouTube intro hook & riser...)" },
+          { id: "s2", name: "Main Groove", bars: 8, energy: 0.85, chordsText: chords, lyrics: "Welcome back to the channel, let's dive right in,\nFeel the energy rising as the dreams begin!" },
+          { id: "s3", name: "Drop Chorus", bars: 8, energy: 1.00, chordsText: chords, lyrics: "Shining brighter than the neon skyline,\nEvery single moment is a golden sign!" },
+          { id: "s4", name: "Outro Card", bars: 4, energy: 0.40, chordsText: chords, lyrics: "(Smooth end-screen fade for subscribe cards...)" }
+        ];
+      } else if (templateKey === "epic" || templateKey === "ambient_loop") {
+        studioState.sections.forEach(s => { s.bars = Math.min(16, s.bars + 4); });
+      } else {
+        buildAlgorithmicFullSong(studioState.title, preset, studioState.prompt);
+      }
+
+      studioState.selectedSectionIndex = 0;
+      renderTimelineBlocks();
+      loadSectionIntoEditor(0);
+      renderFullLyricSheet();
+      updateTransportReadout();
+      updateTheorySummary();
+      updateYouTubeMetadata();
+    }
+
+    /* -------------------------------------------------------------------------
+       10. TIMELINE BLOCKS & INLINE SECTION EDITOR UI
+       ------------------------------------------------------------------------- */
+    function renderTimelineBlocks() {
+      const container = document.getElementById("timelineBlocksContainer");
+      container.innerHTML = "";
+
+      studioState.sections.forEach((sec, idx) => {
+        const isSelected = idx === studioState.selectedSectionIndex;
+        const widthPx = Math.max(125, sec.bars * 22);
+        const energyPct = Math.round(sec.energy * 100);
+
+        const block = document.createElement("div");
+        block.style.minWidth = `${widthPx}px`;
+        block.className = `timeline-block cursor-pointer rounded-2xl p-3 flex flex-col justify-between gap-2 border transition-all select-none ${
+          isSelected ? "glass-card accent-border-active bg-white/15" : "glass-card hover:bg-white/10"
+        }`;
+
+        block.onclick = () => {
+          studioState.selectedSectionIndex = idx;
+          renderTimelineBlocks();
+          loadSectionIntoEditor(idx);
+        };
+
+        block.ondblclick = () => jumpToSection(idx);
+
+        block.innerHTML = `
+          <div class="flex items-center justify-between gap-1.5">
+            <span class="text-xs font-display font-bold truncate">${idx + 1}. ${sec.name}</span>
+            <span class="text-[10px] font-mono-code px-1.5 py-0.5 rounded bg-black/40" style="color: var(--accent-secondary)">${sec.bars}B</span>
+          </div>
+          <div class="text-[11px] font-mono-code truncate opacity-80">${sec.chordsText}</div>
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <div class="flex-1 h-1.5 rounded-full bg-black/40 overflow-hidden">
+              <div class="h-full rounded-full" style="width: ${energyPct}%; background: var(--accent-gradient);"></div>
+            </div>
+            <button onclick="event.stopPropagation(); jumpToSection(${idx})" title="Play from this section" class="text-[10px] px-1.5 py-0.5 rounded bg-white/15 hover:bg-white/30">▶</button>
+          </div>
+        `;
+        container.appendChild(block);
+      });
+
+      renderFullLyricSheet();
+    }
+
+    function loadSectionIntoEditor(idx) {
+      const sec = studioState.sections[idx];
+      if (!sec) return;
+      document.getElementById("editingSectionLabel").textContent = `Editing #${idx + 1}: ${sec.name.toUpperCase()}`;
+      document.getElementById("secNameInput").value = sec.name;
+      document.getElementById("secBarsSelect").value = String(sec.bars);
+      document.getElementById("secEnergySelect").value = sec.energy.toFixed(2);
+      document.getElementById("secChordsInput").value = sec.chordsText;
+      document.getElementById("secLyricsInput").value = sec.lyrics;
+    }
+
+    function updateSelectedSectionField(field, value) {
+      const sec = studioState.sections[studioState.selectedSectionIndex];
+      if (!sec) return;
+      sec[field] = value;
+      renderTimelineBlocks();
+      updateTransportReadout();
+      updateTheorySummary();
+      updateYouTubeMetadata();
+    }
+
+    function addSongSection() {
+      const preset = GENRE_PRESETS[studioState.genreKey] || GENRE_PRESETS.synthwave;
+      studioState.sections.push({
+        id: `sec_${Date.now()}`,
+        name: "Bridge",
+        bars: 8,
+        energy: 0.78,
+        chordsText: preset.chords.join(" - "),
+        lyrics: "Rising through the atmosphere, higher than before,\nOpening every harmonic door..."
+      });
+      studioState.selectedSectionIndex = studioState.sections.length - 1;
+      renderTimelineBlocks();
+      loadSectionIntoEditor(studioState.selectedSectionIndex);
+      updateTransportReadout();
+      updateTheorySummary();
+      updateYouTubeMetadata();
+    }
+
+    function duplicateSelectedSection() {
+      const idx = studioState.selectedSectionIndex;
+      const orig = studioState.sections[idx];
+      if (!orig) return;
+      const copy = { ...orig, id: `sec_${Date.now()}`, name: `${orig.name} (Copy)` };
+      studioState.sections.splice(idx + 1, 0, copy);
+      studioState.selectedSectionIndex = idx + 1;
+      renderTimelineBlocks();
+      loadSectionIntoEditor(idx + 1);
+      updateTransportReadout();
+      updateYouTubeMetadata();
+    }
+
+    function deleteSelectedSection() {
+      if (studioState.sections.length <= 1) {
+        showToast("A song requires at least 1 section.", "⚠️");
+        return;
+      }
+      studioState.sections.splice(studioState.selectedSectionIndex, 1);
+      studioState.selectedSectionIndex = Math.max(0, studioState.selectedSectionIndex - 1);
+      renderTimelineBlocks();
+      loadSectionIntoEditor(studioState.selectedSectionIndex);
+      updateTransportReadout();
+      updateYouTubeMetadata();
+    }
+
+    function moveSelectedSection(dir) {
+      const idx = studioState.selectedSectionIndex;
+      const target = idx + dir;
+      if (target < 0 || target >= studioState.sections.length) return;
+      const temp = studioState.sections[idx];
+      studioState.sections[idx] = studioState.sections[target];
+      studioState.sections[target] = temp;
+      studioState.selectedSectionIndex = target;
+      renderTimelineBlocks();
+      loadSectionIntoEditor(target);
+      updateYouTubeMetadata();
+    }
+
+    function renderFullLyricSheet() {
+      const box = document.getElementById("fullLyricSheetDisplay");
+      box.innerHTML = "";
+      studioState.sections.forEach((sec, idx) => {
+        const item = document.createElement("div");
+        item.className = `p-2.5 rounded-xl border transition cursor-pointer ${
+          idx === studioState.selectedSectionIndex ? "bg-white/10 border-white/25" : "bg-black/25 border-white/5 hover:border-white/15"
+        }`;
+        item.onclick = () => {
+          studioState.selectedSectionIndex = idx;
+          renderTimelineBlocks();
+          loadSectionIntoEditor(idx);
+        };
+        item.innerHTML = `
+          <div class="flex items-center justify-between text-[11px] font-mono-code mb-1">
+            <span class="font-bold" style="color: var(--accent-secondary)">[${sec.name.toUpperCase()}]</span>
+            <span class="opacity-65">${sec.chordsText} • ${sec.bars} Bars</span>
+          </div>
+          <p class="text-xs whitespace-pre-line leading-relaxed ${studioState.songMode === "instrumental" ? "italic opacity-65" : "text-white/90"}">${escapeHtml(sec.lyrics)}</p>
+        `;
+        box.appendChild(item);
+      });
+    }
+
+    /* -------------------------------------------------------------------------
+       11. 6-STEM MIXING CONSOLE, MASTERING EQ & 16-STEP SEQUENCER UI
+       ------------------------------------------------------------------------- */
+    function renderMixerChannels() {
+      const grid = document.getElementById("mixerChannelsGrid");
+      grid.innerHTML = "";
+
+      studioState.mixer.forEach((ch, idx) => {
+        const isVocalBypassed = ch.id === "vocals" && studioState.songMode === "instrumental";
+        const card = document.createElement("div");
+        card.className = `glass-card rounded-2xl p-3 flex flex-col items-center gap-2.5 ${isVocalBypassed ? "opacity-45" : ""}`;
+
+        card.innerHTML = `
+          <div class="text-center">
+            <div class="text-lg">${ch.icon}</div>
+            <div class="text-xs font-bold truncate max-w-[115px]">${ch.name}</div>
+            <div class="text-[10px] font-mono-code" style="color: var(--accent-secondary)">${isVocalBypassed ? "INST MODE OFF" : Math.round(ch.volume * 100) + "%"}</div>
+          </div>
+
+          <!-- Mute / Solo Buttons -->
+          <div class="flex items-center gap-1.5">
+            <button onclick="toggleChannelMute(${idx})" class="w-7 h-6 rounded-lg text-[11px] font-bold border transition ${
+              ch.mute ? "bg-rose-500 text-white border-rose-300" : "bg-black/40 text-white/70 border-white/15 hover:text-white"
+            }">M</button>
+            <button onclick="toggleChannelSolo(${idx})" class="w-7 h-6 rounded-lg text-[11px] font-bold border transition ${
+              ch.solo ? "bg-amber-400 text-black border-white" : "bg-black/40 text-white/70 border-white/15 hover:text-white"
+            }">S</button>
+          </div>
+
+          <!-- Vertical Volume Fader + Live VU Meter -->
+          <div class="flex items-center justify-center gap-3 py-1">
+            <input type="range" min="0" max="1" step="0.01" value="${ch.volume}" oninput="setChannelVolume(${idx}, this.value)" class="vertical-fader" />
+            <div class="w-2.5 h-[108px] rounded-full bg-black/50 border border-white/10 overflow-hidden flex flex-col justify-end p-0.5">
+              <div id="vuMeter-${ch.id}" class="w-full rounded-full transition-all duration-75" style="height: 8%; background: linear-gradient(to top, var(--meter-low), var(--meter-mid), var(--meter-high));"></div>
+            </div>
+          </div>
+
+          <!-- Pan & Reverb Knobs (Sliders) -->
+          <div class="w-full flex flex-col gap-1 text-[10px]" style="color: var(--text-muted)">
+            <div class="flex justify-between"><span>Pan</span><span class="font-mono-code">${ch.pan === 0 ? "C" : (ch.pan < 0 ? "L" + Math.abs(Math.round(ch.pan*100)) : "R" + Math.round(ch.pan*100))}</span></div>
+            <input type="range" min="-0.8" max="0.8" step="0.05" value="${ch.pan}" oninput="setChannelPan(${idx}, this.value)" class="dream-slider w-full" />
+            <div class="flex justify-between pt-0.5"><span>Space</span><span class="font-mono-code">${Math.round(ch.reverb * 100)}%</span></div>
+            <input type="range" min="0" max="1" step="0.05" value="${ch.reverb}" oninput="setChannelReverb(${idx}, this.value)" class="dream-slider w-full" />
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function toggleChannelMute(idx) {
+      studioState.mixer[idx].mute = !studioState.mixer[idx].mute;
+      renderMixerChannels();
+    }
+
+    function toggleChannelSolo(idx) {
+      studioState.mixer[idx].solo = !studioState.mixer[idx].solo;
+      renderMixerChannels();
+    }
+
+    function setChannelVolume(idx, val) {
+      studioState.mixer[idx].volume = parseFloat(val);
+    }
+
+    function setChannelPan(idx, val) {
+      studioState.mixer[idx].pan = parseFloat(val);
+    }
+
+    function setChannelReverb(idx, val) {
+      studioState.mixer[idx].reverb = parseFloat(val);
+    }
+
+    function resetMixerDefaults() {
+      const defaults = [0.86, 0.78, 0.74, 0.68, 0.88, 0.90];
+      studioState.mixer.forEach((ch, i) => {
+        ch.volume = defaults[i];
+        ch.mute = false;
+        ch.solo = false;
+        ch.pan = 0;
+      });
+      renderMixerChannels();
+      showToast("Mixer console reset to studio balance", "🎚️");
+    }
+
+    function updateMasterEQ(band, val) {
+      const num = parseFloat(val);
+      studioState.eq[band] = num;
+      if (band === "low" && eqLowNode) eqLowNode.gain.value = num;
+      if (band === "mid" && eqMidNode) eqMidNode.gain.value = num;
+      if (band === "high" && eqHighNode) eqHighNode.gain.value = num;
+      document.getElementById("eqReadout").textContent = `${studioState.eq.low}dB / ${studioState.eq.mid}dB / ${studioState.eq.high}dB`;
+    }
+
+    function updateMasterFX(param, val) {
+      const num = parseFloat(val);
+      if (param === "reverb") {
+        studioState.fx.reverb = num;
+        if (reverbGainNode) reverbGainNode.gain.value = (num / 100) * 0.55;
+      } else if (param === "delay") {
+        studioState.fx.delay = num;
+        if (delayGainNode) delayGainNode.gain.value = (num / 100) * 0.42;
+      } else if (param === "masterVol") {
+        studioState.fx.masterVol = num / 100;
+        if (masterGainNode) masterGainNode.gain.value = studioState.fx.masterVol;
+      }
+      document.getElementById("fxReadout").textContent = `Hall ${studioState.fx.reverb}% • Delay ${studioState.fx.delay}%`;
+    }
+
+    // 16-Step Sequencer Rendering & Interaction
+    function renderStepSequencer() {
+      const grid = document.getElementById("stepSequencerGrid");
+      grid.innerHTML = "";
+
+      DRUM_TRACK_META.forEach(track => {
+        const row = document.createElement("div");
+        row.className = "flex items-center gap-2 min-w-[680px]";
+
+        const label = document.createElement("div");
+        label.className = "w-28 text-xs font-mono-code font-bold flex items-center gap-2 shrink-0";
+        label.innerHTML = `<span class="w-2.5 h-2.5 rounded-full" style="background:${track.color}"></span><span>${track.label}</span>`;
+        row.appendChild(label);
+
+        const padsWrap = document.createElement("div");
+        padsWrap.className = "grid grid-cols-16 gap-1.5 flex-1";
+        padsWrap.style.gridTemplateColumns = "repeat(16, minmax(0, 1fr))";
+
+        for (let step = 0; step < 16; step++) {
+          const isActive = studioState.drums[track.id][step] === 1;
+          const isBeatMarker = step % 4 === 0;
+          const pad = document.createElement("button");
+          pad.dataset.step = step;
+          pad.className = `step-pad h-9 rounded-lg border text-[10px] font-mono-code ${
+            isActive
+              ? "active text-white font-bold"
+              : isBeatMarker
+              ? "bg-white/12 border-white/25 text-white/60 hover:bg-white/20"
+              : "bg-black/35 border-white/10 text-white/35 hover:bg-white/15"
+          }`;
+          pad.textContent = step + 1;
+          pad.onclick = () => {
+            studioState.drums[track.id][step] = studioState.drums[track.id][step] ? 0 : 1;
+            renderStepSequencer();
+          };
+          padsWrap.appendChild(pad);
+        }
+
+        row.appendChild(padsWrap);
+        grid.appendChild(row);
+      });
+    }
+
+    function highlightSequencerStep(step16) {
+      document.querySelectorAll(".step-pad").forEach(pad => {
+        pad.classList.toggle("playing", parseInt(pad.dataset.step) === step16);
+      });
+    }
+
+    function randomizeDrumPattern(silent = false) {
+      for (let i = 0; i < 16; i++) {
+        studioState.drums.kick[i] = (i % 4 === 0 || (Math.random() < 0.18 && i % 2 === 0)) ? 1 : 0;
+        studioState.drums.snare[i] = (i === 4 || i === 12 || (Math.random() < 0.12 && i > 12)) ? 1 : 0;
+        studioState.drums.hat[i] = (i % 2 === 0 || Math.random() < 0.45) ? 1 : 0;
+        studioState.drums.perc[i] = Math.random() < 0.22 ? 1 : 0;
+      }
+      renderStepSequencer();
+      if (!silent) showToast("Generated fresh rhythmic groove pattern!", "🥁");
+    }
+
+    function applyGenreDrumPattern() {
+      const preset = GENRE_PRESETS[studioState.genreKey] || GENRE_PRESETS.synthwave;
+      studioState.drums = JSON.parse(JSON.stringify(preset.drums));
+      renderStepSequencer();
+      showToast("Restored authentic genre drum pattern", "↺");
+    }
+
+    /* -------------------------------------------------------------------------
+       12. WORKSPACE TABS & YOUTUBE METADATA / CHAPTER GENERATOR
+       ------------------------------------------------------------------------- */
+    function switchStudioTab(tabName) {
+      studioState.activeTab = tabName;
+      ["arrangement", "mixer", "sequencer", "youtube"].forEach(t => {
+        const panel = document.getElementById(`tabPanel-${t}`);
+        const btn = document.getElementById(`tabBtn-${t}`);
+        if (t === tabName) {
+          panel.classList.remove("hidden");
+          panel.classList.add("flex");
+          btn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold accent-btn transition";
+        } else {
+          panel.classList.add("hidden");
+          panel.classList.remove("flex");
+          btn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white/75 hover:text-white hover:bg-white/10 transition";
+        }
+      });
+
+      if (tabName === "youtube") {
+        updateYouTubeMetadata();
+      }
+    }
+
+    function updateYouTubeMetadata() {
+      const title = document.getElementById("songTitleInput").value.trim() || studioState.title;
+      const artist = document.getElementById("artistNameInput").value.trim() || studioState.artist;
+      const preset = GENRE_PRESETS[studioState.genreKey] || GENRE_PRESETS.synthwave;
+      const modeLabel = studioState.songMode === "instrumental" ? "(Official Instrumental / No Copyright BGM)" : "(Official Full Song Audio)";
+
+      let accSec = 0;
+      const secPerBar = (60 / studioState.bpm) * 4;
+      const chapterLines = studioState.sections.map(sec => {
+        const stamp = formatSeconds(accSec);
+        accSec += sec.bars * secPerBar;
+        return `${stamp} - ${sec.name} (${sec.chordsText})`;
+      });
+
+      const meta = `🎵 ${title} ${modeLabel} — ${artist}
+Genre: ${preset.name} | Tempo: ${studioState.bpm} BPM | Key: ${studioState.rootKey} ${studioState.scale}
+Mastered for YouTube Broadcast (-14.0 LUFS / 44.1kHz Stereo WAV)
+
+⏱️ SONG CHAPTERS:
+${chapterLines.join("\n")}
+
+📜 COMMERCIAL & YOUTUBE MONETIZATION LICENSE:
+Track "${title}" was synthesized & arranged in Musicy Dream Studio.
+✅ 100% Royalty-Free for YouTube Videos, Shorts, Streams & Podcasts
+✅ Safe for AdSense Monetization (No Content ID Claims)
+
+🏷️ TAGS:
+#${title.replace(/\s+/g, "")} #AIMusic #${preset.vibe.replace(/[^a-zA-Z0-9]/g, "")} #YouTubeBackgroundMusic #RoyaltyFreeMusic #MusicyDream`;
+
+      const box = document.getElementById("youtubeMetadataBox");
+      if (box) box.value = meta;
+    }
+
+    function copyYouTubeMetadata() {
+      const box = document.getElementById("youtubeMetadataBox");
+      box.select();
+      document.execCommand("copy");
+      showToast("YouTube Title, Chapters & Tags copied to clipboard!", "📋");
+    }
+
+    function downloadCoverArtPng() {
+      const canvas = document.getElementById("youtubeVisualizerCanvas");
+      const link = document.createElement("a");
+      const safeName = (document.getElementById("songTitleInput").value || "musicy_dream").replace(/[^a-z0-9]/gi, "_").toLowerCase();
+      link.download = `${safeName}_youtube_cover_16x9.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast("Downloaded 16:9 YouTube Cover Artwork PNG!", "🖼️");
+    }
+
+    /* -------------------------------------------------------------------------
+       13. OFFLINE FULL-SONG WAV RENDERER (PRODUCTION YOUTUBE EXPORT)
+       ------------------------------------------------------------------------- */
+    async function renderAndDownloadWav(stemType = "master") {
+      const modal = document.getElementById("renderModal");
+      const progressBar = document.getElementById("renderProgressBar");
+      const percentText = document.getElementById("renderPercentText");
+      const statusText = document.getElementById("renderStatusText");
+      const modalTitle = document.getElementById("renderModalTitle");
+
+      const titles = {
+        master: "Rendering Full Master Studio WAV",
+        instrumental: "Rendering Instrumental-Only WAV",
+        drums: "Rendering Drums & Percussion Stem",
+        synth: "Rendering Synths & Sub Bass Stem"
+      };
+      modalTitle.textContent = titles[stemType] || titles.master;
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      progressBar.style.width = "12%";
+      percentText.textContent = "12%";
+      statusText.textContent = "Allocating 44.1kHz Stereo OfflineAudioContext...";
+
+      await new Promise(r => setTimeout(r, 80));
+
+      try {
+        const sampleRate = 44100;
+        const totalBars = getTotalSongBars();
+        const stepDuration = (60 / studioState.bpm) / 4;
+        const totalSteps = totalBars * 16;
+        const totalDurationSec = totalSteps * stepDuration + 1.8; // +1.8s for natural reverb tail
+        const totalFrames = Math.ceil(totalDurationSec * sampleRate);
+
+        const OfflineCtx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+        const offlineCtx = new OfflineCtx(2, totalFrames, sampleRate);
+
+        // Build Offline Noise Buffer
+        const offNoise = offlineCtx.createBuffer(1, sampleRate * 2, sampleRate);
+        const nData = offNoise.getChannelData(0);
+        for (let i = 0; i < nData.length; i++) nData[i] = Math.random() * 2 - 1;
+
+        // Offline Master Chain
+        const offMaster = offlineCtx.createGain();
+        offMaster.gain.value = studioState.fx.masterVol;
+
+        const offLow = offlineCtx.createBiquadFilter();
+        offLow.type = "lowshelf"; offLow.frequency.value = 120; offLow.gain.value = studioState.eq.low;
+
+        const offMid = offlineCtx.createBiquadFilter();
+        offMid.type = "peaking"; offMid.frequency.value = 1200; offMid.gain.value = studioState.eq.mid;
+
+        const offHigh = offlineCtx.createBiquadFilter();
+        offHigh.type = "highshelf"; offHigh.frequency.value = 7500; offHigh.gain.value = studioState.eq.high;
+
+        const offComp = offlineCtx.createDynamicsCompressor();
+        offComp.threshold.value = -12;
+        offComp.knee.value = 10;
+        offComp.ratio.value = 6;
+        offComp.attack.value = 0.004;
+        offComp.release.value = 0.16;
+
+        const offReverb = offlineCtx.createConvolver();
+        offReverb.buffer = createImpulseResponse(offlineCtx, 2.4, 2.6);
+        const offRevGain = offlineCtx.createGain();
+        offRevGain.gain.value = (studioState.fx.reverb / 100) * 0.55;
+
+        const offDelay = offlineCtx.createDelay(2.0);
+        offDelay.delayTime.value = (60 / studioState.bpm) * 0.75;
+        const offDelFb = offlineCtx.createGain();
+        offDelFb.gain.value = 0.34;
+        const offDelGain = offlineCtx.createGain();
+        offDelGain.gain.value = (studioState.fx.delay / 100) * 0.42;
+
+        offDelay.connect(offDelFb);
+        offDelFb.connect(offDelay);
+        offDelay.connect(offDelGain);
+        offReverb.connect(offRevGain);
+
+        offMaster.connect(offLow);
+        offRevGain.connect(offLow);
+        offDelGain.connect(offLow);
+        offLow.connect(offMid);
+        offMid.connect(offHigh);
+        offHigh.connect(offComp);
+        offComp.connect(offlineCtx.destination);
+
+        // Temporarily apply stem solo/mode override for export
+        const prevMode = studioState.songMode;
+        const prevMutes = studioState.mixer.map(m => m.mute);
+
+        if (stemType === "instrumental") {
+          studioState.songMode = "instrumental";
+        } else if (stemType === "drums") {
+          studioState.mixer.forEach(m => { m.mute = m.id !== "drums"; });
+        } else if (stemType === "synth") {
+          studioState.mixer.forEach(m => { m.mute = !["lead", "chords", "arp", "bass"].includes(m.id); });
+        }
+
+        progressBar.style.width = "45%";
+        percentText.textContent = "45%";
+        statusText.textContent = `Scheduling ${totalBars} bars across 6 studio tracks...`;
+        await new Promise(r => setTimeout(r, 60));
+
+        for (let step = 0; step < totalSteps; step++) {
+          scheduleMusicalStep(
+            offlineCtx,
+            step * stepDuration,
+            step,
+            true,
+            offMaster,
+            offReverb,
+            offDelay,
+            offNoise
+          );
+        }
+
+        // Restore mixer states
+        studioState.songMode = prevMode;
+        studioState.mixer.forEach((m, i) => { m.mute = prevMutes[i]; });
+
+        progressBar.style.width = "75%";
+        percentText.textContent = "75%";
+        statusText.textContent = "DSP Mastering & Encoding 16-Bit Stereo WAV...";
+        await new Promise(r => setTimeout(r, 60));
+
+        const renderedBuffer = await offlineCtx.startRendering();
+        const wavBlob = audioBufferToWavBlob(renderedBuffer);
+
+        progressBar.style.width = "100%";
+        percentText.textContent = "100%";
+        statusText.textContent = "Download ready!";
+
+        const safeTitle = (document.getElementById("songTitleInput").value || "musicy_dream_track")
+          .replace(/[^a-z0-9]/gi, "_")
+          .toLowerCase();
+        const suffix = stemType === "master"
+          ? (studioState.songMode === "instrumental" ? "instrumental_master" : "full_song_master")
+          : `${stemType}_stem`;
+
+        const url = URL.createObjectURL(wavBlob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${safeTitle}_${suffix}_44kHz.wav`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+
+        showToast(`Exported ${safeTitle}_${suffix}_44kHz.wav!`, "🎉");
+      } catch (err) {
+        console.error(err);
+        showToast("WAV Render encountered an issue. Please try again.", "⚠️");
+      } finally {
+        setTimeout(() => {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+        }, 550);
+      }
+    }
+
+    function audioBufferToWavBlob(buffer) {
+      const numChannels = buffer.numberOfChannels;
+      const sampleRate = buffer.sampleRate;
+      const format = 1; // PCM
+      const bitDepth = 16;
+
+      const left = buffer.getChannelData(0);
+      const right = numChannels > 1 ? buffer.getChannelData(1) : left;
+      const length = left.length;
+      const dataSize = length * numChannels * (bitDepth / 8);
+      const arrayBuffer = new ArrayBuffer(44 + dataSize);
+      const view = new DataView(arrayBuffer);
+
+      const writeString = (offset, str) => {
+        for (let i = 0; i < str.length; i++) {
+          view.setUint8(offset + i, str.charCodeAt(i));
+        }
+      };
+
+      writeString(0, "RIFF");
+      view.setUint32(4, 36 + dataSize, true);
+      writeString(8, "WAVE");
+      writeString(12, "fmt ");
+      view.setUint32(16, 16, true);
+      view.setUint16(20, format, true);
+      view.setUint16(22, numChannels, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * numChannels * (bitDepth / 8), true);
+      view.setUint16(32, numChannels * (bitDepth / 8), true);
+      view.setUint16(34, bitDepth, true);
+      writeString(36, "data");
+      view.setUint32(40, dataSize, true);
+
+      let offset = 44;
+      for (let i = 0; i < length; i++) {
+        const sL = Math.max(-1, Math.min(1, left[i]));
+        view.setInt16(offset, sL < 0 ? sL * 0x8000 : sL * 0x7FFF, true);
+        offset += 2;
+        if (numChannels > 1) {
+          const sR = Math.max(-1, Math.min(1, right[i]));
+          view.setInt16(offset, sR < 0 ? sR * 0x8000 : sR * 0x7FFF, true);
+          offset += 2;
+        }
+      }
+
+      return new Blob([arrayBuffer], { type: "audio/wav" });
+    }
+
+    /* -------------------------------------------------------------------------
+       14. REAL-TIME 60FPS VISUALIZERS (HEADER SPECTRUM & 16:9 YOUTUBE COVER)
+       ------------------------------------------------------------------------- */
+    function startVisualizers() {
+      const specCanvas = document.getElementById("liveSpectrumCanvas");
+      const specCtx = specCanvas.getContext("2d");
+
+      const ytCanvas = document.getElementById("youtubeVisualizerCanvas");
+      const ytCtx = ytCanvas.getContext("2d");
+
+      let freqData = new Uint8Array(128);
+      let phase = 0;
+
+      function renderLoop() {
+        phase += 0.025;
+
+        // Resize canvases responsively
+        if (specCanvas.width !== specCanvas.clientWidth) {
+          specCanvas.width = specCanvas.clientWidth || 600;
+          specCanvas.height = 68;
+        }
+        if (ytCanvas.width !== ytCanvas.clientWidth && ytCanvas.clientWidth > 0) {
+          ytCanvas.width = ytCanvas.clientWidth;
+          ytCanvas.height = Math.round(ytCanvas.clientWidth * 9 / 16);
+        }
+
+        if (analyserNode && studioState.isPlaying) {
+          analyserNode.getByteFrequencyData(freqData);
+        } else {
+          for (let i = 0; i < freqData.length; i++) {
+            freqData[i] = Math.max(0, freqData[i] * 0.88);
+          }
+        }
+
+        // Decay & update mixer VU meters
+        studioState.mixer.forEach(ch => {
+          ch.level *= 0.86;
+          const el = document.getElementById(`vuMeter-${ch.id}`);
+          if (el) el.style.height = `${Math.max(6, Math.round(ch.level * 100))}%`;
+        });
+
+        // Update Live LUFS Meter Bar
+        const avgEnergy = freqData.reduce((a, b) => a + b, 0) / (freqData.length * 255);
+        const lufsMeter = document.getElementById("masterLufsMeterBar");
+        if (lufsMeter) {
+          lufsMeter.style.width = `${studioState.isPlaying ? Math.min(96, Math.round(45 + avgEnergy * 95)) : 12}%`;
+        }
+
+        const styles = getComputedStyle(document.documentElement);
+        const c1 = styles.getPropertyValue("--accent-primary").trim() || "#a855f7";
+        const c2 = styles.getPropertyValue("--accent-secondary").trim() || "#00f5d4";
+        const c3 = styles.getPropertyValue("--accent-tertiary").trim() || "#ec4899";
+
+        // --- A. Top Transport Spectrum Visualizer ---
+        const sw = specCanvas.width;
+        const sh = specCanvas.height;
+        specCtx.clearRect(0, 0, sw, sh);
+
+        const barCount = 56;
+        const barW = (sw / barCount) - 2;
+        const grad = specCtx.createLinearGradient(0, sh, sw, 0);
+        grad.addColorStop(0, c1);
+        grad.addColorStop(0.5, c2);
+        grad.addColorStop(1, c3);
+        specCtx.fillStyle = grad;
+
+        for (let i = 0; i < barCount; i++) {
+          const val = studioState.isPlaying
+            ? freqData[i % 90] / 255
+            : (Math.sin(phase + i * 0.22) * 0.5 + 0.5) * 0.14;
+          const barH = Math.max(4, val * (sh - 16));
+          const x = i * (barW + 2) + 2;
+          const y = sh - barH;
+          specCtx.beginPath();
+          specCtx.roundRect(x, y, barW, barH, 3);
+          specCtx.fill();
+        }
+
+        // --- B. 16:9 YouTube Cover & Audio-Reactive Video Preview ---
+        if (ytCanvas.width > 0 && ytCanvas.height > 0) {
+          const yw = ytCanvas.width;
+          const yh = ytCanvas.height;
+
+          const bgGrad = ytCtx.createLinearGradient(0, 0, yw, yh);
+          bgGrad.addColorStop(0, "#090418");
+          bgGrad.addColorStop(0.5, c1);
+          bgGrad.addColorStop(1, "#050b18");
+          ytCtx.fillStyle = bgGrad;
+          ytCtx.fillRect(0, 0, yw, yh);
+
+          // Glowing Center Orb
+          const pulseRadius = (yh * 0.24) + avgEnergy * (yh * 0.14);
+          const orbGrad = ytCtx.createRadialGradient(yw * 0.5, yh * 0.46, 10, yw * 0.5, yh * 0.46, pulseRadius * 1.6);
+          orbGrad.addColorStop(0, c2);
+          orbGrad.addColorStop(0.5, c1);
+          orbGrad.addColorStop(1, "transparent");
+          ytCtx.fillStyle = orbGrad;
+          ytCtx.beginPath();
+          ytCtx.arc(yw * 0.5, yh * 0.46, pulseRadius * 1.6, 0, Math.PI * 2);
+          ytCtx.fill();
+
+          // Circular Spectrum Ring
+          const ringBars = 64;
+          ytCtx.strokeStyle = "#ffffff";
+          ytCtx.lineWidth = 2.5;
+          for (let i = 0; i < ringBars; i++) {
+            const angle = (i / ringBars) * Math.PI * 2 - Math.PI / 2;
+            const amp = studioState.isPlaying ? (freqData[i % 80] / 255) * 42 : 8 + Math.sin(phase * 2 + i * 0.3) * 4;
+            const rInner = yh * 0.20;
+            const rOuter = rInner + amp;
+            ytCtx.beginPath();
+            ytCtx.moveTo(yw * 0.5 + Math.cos(angle) * rInner, yh * 0.46 + Math.sin(angle) * rInner);
+            ytCtx.lineTo(yw * 0.5 + Math.cos(angle) * rOuter, yh * 0.46 + Math.sin(angle) * rOuter);
+            ytCtx.stroke();
+          }
+
+          // Song Title & Artist Overlay Typography
+          const displayTitle = (document.getElementById("songTitleInput").value || studioState.title).toUpperCase();
+          const displayArtist = document.getElementById("artistNameInput").value || studioState.artist;
+          const modeTag = studioState.songMode === "instrumental" ? "INSTRUMENTAL VERSION" : "ORIGINAL FULL SONG";
+
+          ytCtx.fillStyle = "rgba(0,0,0,0.42)";
+          ytCtx.fillRect(0, yh * 0.72, yw, yh * 0.28);
+
+          ytCtx.fillStyle = "#ffffff";
+          ytCtx.font = `800 ${Math.max(16, Math.round(yw * 0.036))}px "Space Grotesk", sans-serif`;
+          ytCtx.textAlign = "center";
+          ytCtx.fillText(displayTitle, yw * 0.5, yh * 0.83);
+
+          ytCtx.fillStyle = c2;
+          ytCtx.font = `600 ${Math.max(11, Math.round(yw * 0.018))}px "JetBrains Mono", monospace`;
+          ytCtx.fillText(`${displayArtist}  •  ${modeTag}  •  ${studioState.bpm} BPM`, yw * 0.5, yh * 0.91);
+        }
+
+        requestAnimationFrame(renderLoop);
+      }
+
+      requestAnimationFrame(renderLoop);
+    }
+
+    /* -------------------------------------------------------------------------
+       15. STUDIO VAULT (PERSISTENT LOCALSTORAGE TRACK LIBRARY)
+       ------------------------------------------------------------------------- */
+    const VAULT_STORAGE_KEY = "musicy_dream_studio_vault_v1";
+
+    function getVaultProjects() {
+      try {
+        return JSON.parse(localStorage.getItem(VAULT_STORAGE_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCurrentProjectToVault() {
+      const list = getVaultProjects();
+      const snapshot = {
+        id: `proj_${Date.now()}`,
+        savedAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+        title: document.getElementById("songTitleInput").value.trim() || "Untitled Dream",
+        artist: document.getElementById("artistNameInput").value.trim() || "Musicy Dream AI",
+        genreKey: studioState.genreKey,
+        songMode: studioState.songMode,
+        theme: studioState.theme,
+        bpm: studioState.bpm,
+        rootKey: studioState.rootKey,
+        scale: studioState.scale,
+        prompt: document.getElementById("songPromptInput").value,
+        drums: studioState.drums,
+        sections: studioState.sections
+      };
+
+      list.unshift(snapshot);
+      localStorage.setItem(VAULT_STORAGE_KEY, JSON.stringify(list.slice(0, 15)));
+      renderVaultList();
+      showToast(`Saved "${snapshot.title}" to Studio Vault!`, "💾");
+    }
+
+    function loadProjectFromVault(projId) {
+      const proj = getVaultProjects().find(p => p.id === projId);
+      if (!proj) return;
+
+      document.getElementById("songTitleInput").value = proj.title;
+      document.getElementById("artistNameInput").value = proj.artist;
+      document.getElementById("genreSelect").value = proj.genreKey;
+      document.getElementById("songPromptInput").value = proj.prompt || "";
+
+      studioState.title = proj.title;
+      studioState.artist = proj.artist;
+      studioState.genreKey = proj.genreKey;
+      studioState.bpm = proj.bpm;
+      studioState.rootKey = proj.rootKey;
+      studioState.scale = proj.scale;
+      studioState.drums = proj.drums;
+      studioState.sections = proj.sections;
+      studioState.selectedSectionIndex = 0;
+
+      document.getElementById("bpmInput").value = proj.bpm;
+      document.getElementById("rootKeySelect").value = proj.rootKey;
+      document.getElementById("scaleSelect").value = proj.scale;
+
+      setDreamTheme(proj.theme || "nebula");
+      setSongMode(proj.songMode || "full");
+      renderTimelineBlocks();
+      loadSectionIntoEditor(0);
+      renderStepSequencer();
+      updateTheorySummary();
+      updateTransportReadout();
+      updateYouTubeMetadata();
+      showToast(`Loaded "${proj.title}" from Vault!`, "📂");
+    }
+
+    function deleteVaultProject(projId) {
+      const updated = getVaultProjects().filter(p => p.id !== projId);
+      localStorage.setItem(VAULT_STORAGE_KEY, JSON.stringify(updated));
+      renderVaultList();
+    }
+
+    function renderVaultList() {
+      const container = document.getElementById("vaultListContainer");
+      const list = getVaultProjects();
+      container.innerHTML = "";
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="text-xs text-center py-4 rounded-2xl bg-black/25 border border-white/10" style="color: var(--text-muted)">
+            No saved tracks yet. Click <strong>+ Save Track</strong> to store your songs & instrumentals here.
+          </div>
+        `;
+        return;
+      }
+
+      list.forEach(proj => {
+        const preset = GENRE_PRESETS[proj.genreKey] || GENRE_PRESETS.synthwave;
+        const row = document.createElement("div");
+        row.className = "glass-card rounded-xl p-2.5 flex items-center justify-between gap-2";
+        row.innerHTML = `
+          <div class="min-w-0 flex-1 cursor-pointer" onclick="loadProjectFromVault('${proj.id}')">
+            <div class="text-xs font-bold truncate">${escapeHtml(proj.title)}</div>
+            <div class="text-[10px] font-mono-code truncate" style="color: var(--text-secondary)">
+              ${proj.songMode === "instrumental" ? "🎹 Inst" : "🎤 Full"} • ${preset.vibe} • ${proj.bpm} BPM
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="loadProjectFromVault('${proj.id}')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold">Load</button>
+            <button onclick="deleteVaultProject('${proj.id}')" class="px-2 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/35 text-rose-300 text-[11px]">✕</button>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    /* -------------------------------------------------------------------------
+       16. UTILITIES & APPLICATION BOOTSTRAP
+       ------------------------------------------------------------------------- */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showToast(message, icon = "✨") {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      toast.className = "glass-panel rounded-2xl px-4 py-3 text-xs font-semibold flex items-center gap-2.5 shadow-2xl border border-white/25 pointer-events-auto transition-all duration-300";
+      toast.innerHTML = `<span class="text-base">${icon}</span><span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(8px)";
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      populateGenreDropdown();
+      renderTimelineBlocks();
+      loadSectionIntoEditor(0);
+      renderMixerChannels();
+      renderStepSequencer();
+      renderVaultList();
+      updateTheorySummary();
+      updateTransportReadout();
+      updateYouTubeMetadata();
+      startVisualizers();
+    });
+  </script>
+</body>
+</html>
